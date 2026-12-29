@@ -4,13 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نظام طلبات المطعم الداخلية</title>
-  <meta name="theme-color" content="#0F766E" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="نظام الطلبات" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Crect x='16' y='14' width='32' height='38' rx='6' fill='%23FFFFFF'/%3E%3Cpath d='M23 25h18M23 33h18M23 41h11' stroke='%230F766E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='10' fill='%23F59E0B'/%3E%3Cpath d='M42.5 46.2l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Crect x='16' y='14' width='32' height='38' rx='6' fill='%23FFFFFF'/%3E%3Cpath d='M23 25h18M23 33h18M23 41h11' stroke='%230F766E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='10' fill='%23F59E0B'/%3E%3Cpath d='M42.5 46.2l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #EEF2F7;
@@ -37,19 +32,13 @@
     * { box-sizing: border-box; }
 
     button, .nav-btn, .theme-btn, .cat-btn, .item-btn, .step-btn, .note-btn, .del-btn,
-    .btn, .btn-primary, .btn-blue, .btn-copy, .btn-danger, .btn-sm, .theme-item {
+    .btn, .btn-primary, .btn-blue, .btn-copy, .btn-danger, .btn-sm, .theme-item, .filter-pill {
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
       user-select: none;
       touch-action: manipulation;
     }
-    button:focus:not(:focus-visible), .nav-btn:focus:not(:focus-visible), .theme-btn:focus:not(:focus-visible),
-    .cat-btn:focus:not(:focus-visible), .item-btn:focus:not(:focus-visible), .step-btn:focus:not(:focus-visible),
-    .note-btn:focus:not(:focus-visible), .del-btn:focus:not(:focus-visible), .btn:focus:not(:focus-visible),
-    .btn-primary:focus:not(:focus-visible), .btn-blue:focus:not(:focus-visible), .btn-copy:focus:not(:focus-visible),
-    .btn-danger:focus:not(:focus-visible), .btn-sm:focus:not(:focus-visible), .theme-item:focus:not(:focus-visible) {
-      outline: none;
-    }
+    button:focus:not(:focus-visible) { outline: none; }
 
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
 
@@ -62,14 +51,16 @@
       border-radius: var(--topbar-radius);
       box-shadow: var(--topbar-shadow);
     }
-    .brand-chip {
-      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-      padding: 4px 10px 4px 6px; border-inline-end: 1px solid var(--border); margin-inline-end: 2px;
+    .brand-box {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding-inline-end: 8px; margin-inline-end: 2px;
+      border-inline-end: 1px solid var(--border); flex-shrink: 0;
     }
-    .brand-chip img { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-name { font-size: 13px; font-weight: 800; color: var(--text); }
-    .brand-ver { font-size: 10.5px; font-weight: 700; color: var(--primary); }
+    .brand-logo { width: 32px; height: 32px; flex-shrink: 0; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .brand-ver { font-size: 10px; font-weight: 700; color: var(--primary); direction: ltr; text-align: right; }
+
     .nav-btn {
       background: var(--topbar-btn); color: var(--text); border: 1.5px solid var(--topbar-border);
       padding: 8px 14px; border-radius: var(--btn-radius); cursor: pointer; font-size: 13px; font-weight: 600;
@@ -156,16 +147,25 @@
     .btn-copy { background: var(--green); color: #fff; padding: 7px 12px; font-size: 13px; border: none; border-radius: var(--btn-radius); cursor: pointer; font-weight: 700; }
     .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 12px; border: none; border-radius: var(--btn-radius); cursor: pointer; font-weight: 700; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: var(--btn-radius); border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; min-width: 560px; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; min-width: 580px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: right; vertical-align: middle; }
     th { background: var(--soft-bg); }
+    .nowrap-cell { white-space: nowrap; font-size: 11.5px; }
+    .actions-inline { display: flex; gap: 4px; flex-wrap: nowrap; white-space: nowrap; }
     .checked-row td { text-decoration: line-through; color: var(--muted); background: var(--soft-bg); }
     .deleted-badge { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
     .edited-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; }
     .approved-badge { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
     .pending-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .new-badge { display: inline-block; background: #0D9488; color: #fff; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-inline-start: 4px; }
+    .filter-pill {
+      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--primary);
+      background: var(--card); color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .filter-pill.active { background: var(--primary); color: #fff; }
 
     .pending-cards { display: none; flex-direction: column; gap: 10px; }
     .pending-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--soft-bg); display: flex; flex-direction: column; gap: 8px; }
@@ -202,6 +202,18 @@
     .modal-card textarea { min-height: 90px; resize: vertical; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; flex-shrink: 0; }
 
+    .confirm-list { display: flex; flex-direction: column; gap: 6px; }
+    .confirm-item { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+    .confirm-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+    .confirm-item-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+    .hourglass-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 12px; padding: 10px; border-radius: 10px;
+      background: rgba(13, 148, 136, 0.1); color: var(--primary); font-weight: 700; font-size: 13px;
+    }
+    .hourglass-spin { display: inline-block; font-size: 18px; animation: hgSpin 1.2s infinite ease-in-out; }
+    @keyframes hgSpin { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+
     .theme-list { display: flex; flex-direction: column; gap: 8px; }
     .theme-item {
       width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 12px;
@@ -218,30 +230,41 @@
     .ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 
     .page-version {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 8px 12px 24px;
-      letter-spacing: 0.04em;
+      text-align: center; font-size: 11px; color: var(--muted);
+      padding: 8px 12px 24px; letter-spacing: 0.04em;
+    }
+    .dept-analytics-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-bottom: 12px; background: var(--soft-bg);
+    }
+    .dept-analytics-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 6px; font-size: 14px; font-weight: 800;
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="brand-chip">
-      <img src="./icon.svg" alt="شعار نظام الطلبات" />
+    <div class="brand-box">
+      <svg class="brand-logo" id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="شعار نظام الطلبات">
+        <rect width="64" height="64" rx="16" fill="#0F766E"/>
+        <rect x="16" y="14" width="32" height="38" rx="6" fill="#FFFFFF"/>
+        <path d="M23 25h18M23 33h18M23 41h11" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="46" cy="46" r="10" fill="#F59E0B"/>
+        <path d="M42.5 46.2l2.4 2.4 4.8-5.2" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div class="brand-text">
-        <span class="brand-name">نظام الطلبات</span>
-        <span class="brand-ver" id="brandVersion" dir="ltr">V 1.3</span>
+        <span class="brand-title">نظام الطلبات</span>
+        <span class="brand-ver" id="brandVersion">V1.3</span>
       </div>
     </div>
+
     <button id="btn-tab-pos" class="nav-btn active" onclick="switchTab('pos', this)">✍️ شاشة الطلب اليومي</button>
     <button id="btn-tab-orders" class="nav-btn" onclick="switchTab('orders', this)">🖥️ عرض جميع الطلبات اليومية</button>
     <button id="btn-tab-pendingItems" class="nav-btn hidden" onclick="switchTab('pendingItems', this)">✅ اعتماد المواد اليدوية</button>
     <button id="btn-tab-settings" class="nav-btn hidden" onclick="switchTab('settings', this)">⚙️ تعديل المواد</button>
     <button id="btn-tab-analytics" class="nav-btn hidden" onclick="switchTab('analytics', this)">📊 التحليلات</button>
-    <button id="btn-tab-adminSettings" class="nav-btn hidden" onclick="switchTab('adminSettings', this)">🔧 الإعدادات</button>
     <button type="button" class="theme-btn" onclick="openThemeModal()">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.6 0 2.5-1.2 2.5-2.5 0-1-.6-1.8-1.2-2.5-.6-.7-1.2-1.5-1.2-2.5C12.1 11.6 13.5 10 15.5 10H18a3 3 0 0 0 3-3 9 9 0 0 0-9-7z"/></svg>
       <span>الثيمات</span>
@@ -319,6 +342,16 @@
         <button id="btnSetExt" class="cat-btn ext" onclick="setSettingsView('ext')">🌐 مواد الطلبات الخارجية</button>
       </div>
 
+      <!-- إعدادات بريد المستودع (للإدارة فقط) -->
+      <div id="warehouseEmailBox" class="ext-box hidden" style="margin-bottom:14px;">
+        <b>📧 بريد موظف المستودع (إشعارات الطلبات الجديدة)</b>
+        <div class="muted">عند إرسال طلب مستودع أو طلب خارجي، يتم إرسال إشعار منسق إلى هذا البريد (يمكن وضع أكثر من بريد مفصول بفاصلة).</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <input type="email" id="warehouseNotifyEmailInput" placeholder="warehouse@example.com" style="flex:1; min-width:220px;" />
+          <button type="button" class="btn-blue" onclick="saveWarehouseNotifyEmail()">حفظ البريد</button>
+        </div>
+      </div>
+
       <div id="settingsViewVeg">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <b>🥬 مواد وأسعار الخضار</b>
@@ -360,33 +393,17 @@
       </div>
       <div id="analyticsBody"></div>
     </div>
-
-    <!-- الإعدادات المخصصة للإدارة فقط -->
-    <div id="tab-adminSettings" class="card hidden">
-      <h3>🔧 الإعدادات (مخصصة للإدارة فقط)</h3>
-      <div class="ext-box" style="margin-top:8px;">
-        <b>📧 بريد موظف المستودع (لاستلام الطلبات الجديدة)</b>
-        <div class="muted" style="margin:6px 0 10px;">
-          سيتم إرسال إشعار تلقائي بالطلبات الجديدة من <b>المستودع</b> (لكل الأقسام) و<b>الطلبات الخارجية</b> إلى هذا البريد. يمكنك إدخال أكثر من بريد بفصلة <code>,</code>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <input type="email" id="notifyEmailInput" placeholder="warehouse@example.com" dir="ltr" style="flex:1; min-width:240px;" />
-          <button type="button" class="btn-copy" onclick="saveNotifyEmailFromUI()">💾 حفظ الإيميل</button>
-        </div>
-        <div id="notifyEmailStatus" class="muted" style="margin-top:8px;"></div>
-      </div>
-    </div>
   </div>
 
   <footer class="page-version" id="pageVersionFooter" dir="ltr">V 1.3</footer>
 
   <!-- مودال موحد -->
-  <div id="uiModal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div id="uiModal" class="modal-backdrop" onclick="if(event.target===this && !isModalBusy)closeModal()">
     <div class="modal-card">
       <div class="modal-title" id="modalTitle"></div>
       <div id="modalBody"></div>
       <div class="modal-actions" id="modalActions">
-        <button type="button" class="btn-sm" onclick="closeModal()">إلغاء</button>
+        <button type="button" class="btn-sm" id="modalCancelBtn" onclick="closeModal()">إلغاء</button>
         <button type="button" class="btn-blue" id="modalConfirmBtn">حفظ</button>
       </div>
     </div>
@@ -468,11 +485,11 @@
       }
     };
 
-    let STATE = { notifyEmail: "", departments: ["المطبخ", "المشوى", "الفرن", "الملحمة", "الصالة", "الكاش"], vegItems: [], whItems: [], externalCatalog: {}, pendingItems: [], ordersByDate: { veg: [], wh: [], external: [] } };
+    let STATE = { departments: ["المطبخ", "المشوى", "الفرن", "الملحمة", "الصالة", "الكاش"], vegItems: [], whItems: [], externalCatalog: {}, pendingItems: [], ordersByDate: { veg: [], wh: [], external: [] } };
     let TODAY_STR = "", SELECTED_DATE = "", currentCat = "خضار", lockedOrderType = null, cart = [];
     let currentOrdersView = "veg", currentSettingsView = "veg", currentAnalyticsType = "خضار", modalCallback = null;
-
-    const RENDERERS = { veg: () => renderVegOrders(), wh: () => renderAllOrders(), ext: () => renderExternalOrders() };
+    let isModalBusy = false;
+    let onlyUncheckedWh = false, onlyUncheckedExt = false;
 
     function gasRpc(fnName, args = []) {
       let okCb = null, errCb = null;
@@ -480,34 +497,20 @@
         withSuccessHandler(cb) { okCb = cb; return runner; },
         withFailureHandler(cb) { errCb = cb; return runner; }
       };
-      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
-
       fetch(GAS_API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: fnName, args: Array.isArray(args) ? args : [args] }),
-        signal: controller ? controller.signal : undefined
+        body: JSON.stringify({ action: fnName, args: Array.isArray(args) ? args : [args] })
       })
-        .then(async r => {
-          const txt = await r.text();
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          try { return JSON.parse(txt); } catch (e) { throw new Error("استجابة غير صالحة من الخادم"); }
-        })
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(res => { if (okCb) okCb(res); })
-        .catch(err => {
-          const e = (err && err.name === "AbortError") ? new Error("انتهت مهلة الاتصال بالخادم") : err;
-          if (errCb) errCb(e); else onRpcError(e);
-        })
-        .finally(() => { if (timer) clearTimeout(timer); });
+        .catch(err => { if (errCb) errCb(err); else onRpcError(err); });
       return runner;
     }
 
     function getSavedThemeKey() {
-      try {
-        const k = localStorage.getItem("site_theme_key");
-        return (k && THEMES[k]) ? k : "soft_atelier";
-      } catch (e) { return "soft_atelier"; }
+      try { const k = localStorage.getItem("site_theme_key"); return (k && THEMES[k]) ? k : "soft_atelier"; }
+      catch (e) { return "soft_atelier"; }
     }
 
     function applyTheme(key) {
@@ -535,6 +538,8 @@
       document.querySelectorAll(".topbar .nav-btn").forEach(btn => {
         btn.style.color = btn.classList.contains("active") ? "#fff" : (isLightTopbar ? t.text : "#F8FAFC");
       });
+      const brandTitle = document.querySelector(".brand-title");
+      if (brandTitle) brandTitle.style.color = isLightTopbar ? t.text : "#FFFFFF";
       try { localStorage.setItem("site_theme_key", resolvedKey); } catch (e) {}
     }
 
@@ -564,17 +569,44 @@
     function onRpcError(err) { showToast("تعذر الاتصال بالخادم: " + (err && err.message ? err.message : err), true); }
 
     function openModal(title, bodyHtml, confirmText, cb) {
+      isModalBusy = false;
       document.getElementById("modalTitle").textContent = title;
       const bodyEl = document.getElementById("modalBody");
       bodyEl.innerHTML = bodyHtml;
       bodyEl.scrollTop = 0;
       const btn = document.getElementById("modalConfirmBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      btn.disabled = false;
+      cancelBtn.disabled = false;
       btn.textContent = confirmText || "حفظ";
       modalCallback = cb;
-      btn.onclick = () => { if (modalCallback) modalCallback(); };
+      btn.onclick = () => { if (modalCallback && !isModalBusy) modalCallback(); };
       document.getElementById("uiModal").classList.add("open");
     }
-    function closeModal() { modalCallback = null; document.getElementById("uiModal").classList.remove("open"); }
+    function setModalBusy(busy, messageText) {
+      isModalBusy = busy;
+      const btn = document.getElementById("modalConfirmBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      btn.disabled = busy;
+      cancelBtn.disabled = busy;
+      let spin = document.getElementById("modalHourglass");
+      if (busy) {
+        if (!spin) {
+          spin = document.createElement("div");
+          spin.id = "modalHourglass";
+          spin.className = "hourglass-wrap";
+          document.getElementById("modalBody").appendChild(spin);
+        }
+        spin.innerHTML = `<span class="hourglass-spin">⏳</span><span>${escapeHtml(messageText || "جاري إرسال الطلبية...")}</span>`;
+      } else if (spin) {
+        spin.remove();
+      }
+    }
+    function closeModal() {
+      isModalBusy = false;
+      modalCallback = null;
+      document.getElementById("uiModal").classList.remove("open");
+    }
 
     function isWarehouseOnlyDept(dept) {
       const list = (STATE.warehouseOnlyDepartments && STATE.warehouseOnlyDepartments.length) ? STATE.warehouseOnlyDepartments : WAREHOUSE_ONLY_DEPTS;
@@ -609,85 +641,58 @@
       if (depts.includes(aCur)) anSel.value = aCur;
     }
 
-    function getCheckKey(prefix, orderId, dept, item) { return prefix + "_" + orderId + "_" + dept + "_" + item; }
-    function isChecked(key) { try { return localStorage.getItem(key) === "1"; } catch (e) { return false; } }
-    function onRowCheck(key, checked, viewKey) {
-      try { if (checked) localStorage.setItem(key, "1"); else localStorage.removeItem(key); } catch (e) {}
-      if (RENDERERS[viewKey]) RENDERERS[viewKey]();
+    function updateCopyVegVisibility() {
+      const btn = document.getElementById("btnCopyVegOrder");
+      if (!btn) return;
+      const shouldShow = (INITIAL_PAGE === "admin") && (currentOrdersView === "veg");
+      btn.classList.toggle("hidden", !shouldShow);
     }
 
     function applyPagePermissions() {
       const show = (id, v) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !v); };
       if (INITIAL_PAGE === "admin") {
         show("btn-tab-pos", true); show("btn-tab-orders", true); show("btn-tab-pendingItems", true);
-        show("btn-tab-settings", true); show("btn-tab-analytics", true); show("btn-tab-adminSettings", true);
-        show("btnCopyVegOrder", true);
+        show("btn-tab-settings", true); show("btn-tab-analytics", true);
         show("btnViewVeg", true); show("btnViewWh", true); show("btnViewExt", true);
         show("btnSetVeg", true); show("btnSetWh", true); show("btnSetExt", true);
         currentOrdersView = "veg"; currentSettingsView = "veg";
         switchTab("pos", document.getElementById("btn-tab-pos"));
       } else if (INITIAL_PAGE === "warehouse") {
         show("btn-tab-pos", false); show("btn-tab-orders", true); show("btn-tab-pendingItems", false);
-        show("btn-tab-settings", true); show("btn-tab-analytics", false); show("btn-tab-adminSettings", false);
-        show("btnCopyVegOrder", false);
+        show("btn-tab-settings", true); show("btn-tab-analytics", false);
         show("btnViewVeg", false); show("btnViewWh", true); show("btnViewExt", true);
         show("btnSetVeg", false); show("btnSetWh", true); show("btnSetExt", true);
         currentOrdersView = "wh"; currentSettingsView = "wh";
         switchTab("orders", document.getElementById("btn-tab-orders"));
       } else if (INITIAL_PAGE === "external") {
         show("btn-tab-pos", true); show("btn-tab-orders", true); show("btn-tab-pendingItems", false);
-        show("btn-tab-settings", false); show("btn-tab-analytics", false); show("btn-tab-adminSettings", false);
-        show("btnCopyVegOrder", false);
+        show("btn-tab-settings", false); show("btn-tab-analytics", false);
         show("btnViewVeg", false); show("btnViewWh", false); show("btnViewExt", true);
         currentCat = "خارجية"; currentOrdersView = "ext";
         switchTab("orders", document.getElementById("btn-tab-orders"));
       } else {
         show("btn-tab-pos", true); show("btn-tab-orders", true); show("btn-tab-pendingItems", false);
-        show("btn-tab-settings", false); show("btn-tab-analytics", false); show("btn-tab-adminSettings", false);
-        show("btnCopyVegOrder", false);
+        show("btn-tab-settings", false); show("btn-tab-analytics", false);
         show("btnViewVeg", true); show("btnViewWh", true); show("btnViewExt", true);
         currentOrdersView = "veg";
         switchTab("pos", document.getElementById("btn-tab-pos"));
       }
       setOrdersView(currentOrdersView, false);
       setSettingsView(currentSettingsView, false);
+      updateCopyVegVisibility();
     }
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["pos", "orders", "pendingItems", "settings", "analytics", "adminSettings"].forEach(id => {
+      ["pos", "orders", "pendingItems", "settings", "analytics"].forEach(id => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
       });
       applyTheme(getSavedThemeKey());
-      if (tab === "orders") renderCurrentOrdersView();
+      if (tab === "orders") { updateCopyVegVisibility(); renderCurrentOrdersView(); }
       if (tab === "pendingItems") renderPendingItems();
       if (tab === "settings") renderSettingsTables();
       if (tab === "analytics") loadAnalytics();
-      if (tab === "adminSettings") populateAdminSettings();
-    }
-
-    function populateAdminSettings() {
-      const inp = document.getElementById("notifyEmailInput");
-      const st = document.getElementById("notifyEmailStatus");
-      if (!inp) return;
-      const cur = (STATE && STATE.notifyEmail) ? STATE.notifyEmail : "";
-      inp.value = cur;
-      if (st) st.textContent = cur ? ("البريد الحالي المحفوظ: " + cur) : "لم يتم تعيين بريد إلكتروني بعد.";
-    }
-
-    function saveNotifyEmailFromUI() {
-      if (INITIAL_PAGE !== "admin") return showToast("هذه الميزة مخصصة للإدارة فقط.", true);
-      const email = (document.getElementById("notifyEmailInput").value || "").trim();
-      gasRpc("saveNotifyEmail", [{ actor: "admin", email, selectedDate: SELECTED_DATE }])
-        .withSuccessHandler(res => {
-          showToast((res && res.message) || "تم التحديث.", !(res && res.ok));
-          if (res && res.ok) {
-            STATE.notifyEmail = res.notifyEmail !== undefined ? res.notifyEmail : email;
-            populateAdminSettings();
-          }
-        })
-        .withFailureHandler(onRpcError);
     }
 
     function setOrdersView(view, shouldRender = true) {
@@ -698,6 +703,7 @@
       document.getElementById("ordersViewVeg").classList.toggle("hidden", view !== "veg");
       document.getElementById("ordersViewWh").classList.toggle("hidden", view !== "wh");
       document.getElementById("ordersViewExt").classList.toggle("hidden", view !== "ext");
+      updateCopyVegVisibility();
       if (shouldRender) renderCurrentOrdersView();
     }
 
@@ -745,7 +751,6 @@
             if (!document.getElementById("tab-orders").classList.contains("hidden")) renderCurrentOrdersView();
             if (!document.getElementById("tab-pendingItems").classList.contains("hidden")) renderPendingItems();
             if (!document.getElementById("tab-settings").classList.contains("hidden")) renderSettingsTables();
-            if (!document.getElementById("tab-adminSettings").classList.contains("hidden")) populateAdminSettings();
           } else showToast((res && res.message) || "تعذر تحميل البيانات.", true);
         })
         .withFailureHandler(onRpcError);
@@ -910,12 +915,57 @@
 
     function sendCurrentOrder() {
       if (!cart.length || !lockedOrderType) return showToast("السلة فارغة.", true);
-      gasRpc("submitOrder", [{ dept: document.getElementById("deptSelect").value, orderType: lockedOrderType, items: cart, selectedDate: SELECTED_DATE }])
+      const dept = document.getElementById("deptSelect").value;
+      const typeLabel = lockedOrderType === "خضار" ? "الخضار" : (lockedOrderType === "مستودع" ? "المستودع" : "الطلبات الخارجية");
+      const summaryHtml = `<div class="confirm-list">${cart.map(c => `
+        <div class="confirm-item">
+          <div class="confirm-item-top">
+            <span>${escapeHtml(c.name)}</span>
+            <span>${c.qty} ${escapeHtml(c.unit || "")}</span>
+          </div>
+          ${c.note ? `<div class="confirm-item-note">ملاحظة: ${escapeHtml(c.note)}</div>` : ""}
+        </div>`).join("")}</div>`;
+
+      openModal(`تأكيد طلب قسم: ${dept} (${typeLabel})`, summaryHtml, "تأكيد الإرسال", () => {
+        setModalBusy(true, "جاري إرسال الطلبية، يرجى الانتظار...");
+        gasRpc("submitOrder", [{ dept, orderType: lockedOrderType, items: cart, selectedDate: SELECTED_DATE }])
+          .withSuccessHandler(res => {
+            setModalBusy(false);
+            if (res && res.ok) {
+              closeModal();
+              showToast(res.message);
+              STATE = res.data;
+              clearCart();
+              renderCurrentOrdersView();
+              renderPendingItems();
+              renderSettingsTables();
+            } else {
+              showToast((res && res.message) || "تعذر الإرسال.", true);
+            }
+          })
+          .withFailureHandler(err => {
+            setModalBusy(false);
+            onRpcError(err);
+          });
+      });
+    }
+
+    function toggleUncheckedFilter(viewKey) {
+      if (viewKey === "wh") onlyUncheckedWh = !onlyUncheckedWh;
+      if (viewKey === "ext") onlyUncheckedExt = !onlyUncheckedExt;
+      renderCurrentOrdersView();
+    }
+
+    function onRowCheckSync(rowIndex, isExternal, checked) {
+      const actor = INITIAL_PAGE === "warehouse" ? "warehouse" : (INITIAL_PAGE === "admin" ? "admin" : "staff");
+      gasRpc("toggleOrderCheck", [{ rowIndex, isExternal, checked, actor, selectedDate: SELECTED_DATE || TODAY_STR }])
         .withSuccessHandler(res => {
-          if (res && res.ok) {
-            showToast(res.message); STATE = res.data; clearCart();
-            renderCurrentOrdersView(); renderPendingItems(); renderSettingsTables();
-          } else showToast((res && res.message) || "تعذر الإرسال.", true);
+          if (res && res.ok && res.data) {
+            STATE = res.data;
+            renderCurrentOrdersView();
+          } else {
+            showToast((res && res.message) || "تعذر تحديث حالة الشطب.", true);
+          }
         })
         .withFailureHandler(onRpcError);
     }
@@ -924,62 +974,85 @@
       openModal("تعديل كمية: " + itemName, `<input type="number" id="mQtyInput" step="0.5" min="0" value="${oldQty}" />`, "تعديل", () => {
         const newQty = parseFloat(document.getElementById("mQtyInput").value);
         if (isNaN(newQty) || newQty < 0) return showToast("رقم غير صحيح.", true);
-        closeModal();
+        setModalBusy(true, "جاري حفظ التعديل...");
         const fn = isExternal ? "updateExternalOrderQty" : "updateOrderQty";
         gasRpc(fn, [{ actor: INITIAL_PAGE === "warehouse" ? "warehouse" : "admin", orderId, dept, item: itemName, newQty, selectedDate: SELECTED_DATE || TODAY_STR }])
           .withSuccessHandler(res => {
+            setModalBusy(false); closeModal();
             showToast(res.message, !res.ok);
             if (res.ok && res.data) { STATE = res.data; renderCurrentOrdersView(); renderGrid(); renderSettingsTables(); }
           })
-          .withFailureHandler(onRpcError);
+          .withFailureHandler(err => { setModalBusy(false); onRpcError(err); });
       });
     }
 
     function deleteOrderRow(orderId, dept, itemName, isExternal) {
       openModal("حذف المادة", `هل تريد حذف (${escapeHtml(itemName)}) من طلب قسم ${escapeHtml(dept)}؟`, "حذف", () => {
-        closeModal();
+        setModalBusy(true, "جاري حذف المادة...");
         gasRpc("deleteOrderItem", [{ actor: INITIAL_PAGE === "warehouse" ? "warehouse" : "admin", orderId, dept, item: itemName, isExternal, selectedDate: SELECTED_DATE || TODAY_STR }])
           .withSuccessHandler(res => {
+            setModalBusy(false); closeModal();
             showToast(res.message, !res.ok);
             if (res.ok && res.data) { STATE = res.data; renderCurrentOrdersView(); renderGrid(); renderSettingsTables(); }
           })
-          .withFailureHandler(onRpcError);
+          .withFailureHandler(err => { setModalBusy(false); onRpcError(err); });
       });
     }
 
-    function buildDeptTableHtml(list, checkPrefix, allowCheck, allowEdit, allowDelete, isExternal, viewKey) {
-      if (!list || !list.length) return '<p class="muted">لا توجد طلبات مسجلة في هذا التاريخ.</p>';
+    function buildDeptTableHtml(list, allowCheck, allowEdit, allowDelete, isExternal, viewKey) {
+      let filtered = list || [];
+      const isWhFilterable = (viewKey === "wh" || viewKey === "ext") && (INITIAL_PAGE === "warehouse" || INITIAL_PAGE === "admin");
+      const filterActive = viewKey === "wh" ? onlyUncheckedWh : (viewKey === "ext" ? onlyUncheckedExt : false);
+      if (isWhFilterable && filterActive) {
+        filtered = filtered.filter(r => !r.isChecked && String(r.status || "").indexOf("حذف") === -1);
+      }
+      if (!filtered.length) {
+        return filterActive
+          ? `<div style="margin:8px 0;"><button type="button" class="filter-pill active" onclick="toggleUncheckedFilter('${viewKey}')">عرض الكل</button></div><p class="muted">جميع المواد مشطوبة ✅</p>`
+          : '<p class="muted">لا توجد طلبات مسجلة في هذا التاريخ.</p>';
+      }
+
       const grouped = {};
-      list.forEach(o => { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); });
+      filtered.forEach(o => { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); });
+      const checkHeader = allowCheck
+        ? (isWhFilterable
+            ? `<th style="width:92px; text-align:center;"><button type="button" class="filter-pill ${filterActive ? "active" : ""}" onclick="toggleUncheckedFilter('${viewKey}')">${filterActive ? "عرض الكل" : "غير مشطوب"}</button></th>`
+            : `<th style="width:36px;">تم</th>`)
+        : "";
+
       return Object.entries(grouped).map(([dept, rows]) => `
         <div style="margin-bottom:14px;">
           <b>📌 ${escapeHtml(dept)}</b>
           <div class="table-wrap"><table><thead><tr>
-            ${allowCheck ? `<th style="width:36px;">تم</th>` : ""}
+            ${checkHeader}
             <th>الصنف</th><th>الكمية</th><th>ملاحظات</th><th>الحالة</th><th>تاريخ ووقت الإرسال</th>${(allowEdit || allowDelete) ? `<th>إجراء</th>` : ""}
           </tr></thead><tbody>
             ${rows.map(r => {
               const isDeleted = String(r.status || "").indexOf("حذف") !== -1;
-              const key = getCheckKey(checkPrefix, r.orderId, r.dept, r.item);
-              const checked = allowCheck && !isDeleted && isChecked(key);
-              const statusHtml = isDeleted
+              const checked = !isDeleted && !!r.isChecked;
+              const newBadge = (!isDeleted && !checked && r.isNew) ? `<span class="new-badge">جديد</span>` : "";
+              const statusBase = isDeleted
                 ? `<span class="deleted-badge">${escapeHtml(r.status)}</span>`
                 : (String(r.status || "").indexOf("تعديل") !== -1 ? `<span class="edited-badge">${escapeHtml(r.status)}</span>` : escapeHtml(r.status));
+              const statusHtml = statusBase + newBadge;
               const sOrder = escapeHtml(r.orderId).replace(/'/g,"\\'"), sDept = escapeHtml(r.dept).replace(/'/g,"\\'"), sItem = escapeHtml(r.item).replace(/'/g,"\\'");
-              const sKey = key.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
               let actionCell = "";
               if (allowEdit || allowDelete) {
                 if (isDeleted) actionCell = `<td><span class="deleted-badge">محذوف</span></td>`;
                 else {
                   const editBtn = allowEdit ? `<button type="button" class="btn-sm" onclick="openEditQtyModal('${sOrder}','${sDept}','${sItem}',${r.qty},${isExternal})">تعديل</button>` : "";
                   const delBtn = allowDelete ? `<button type="button" class="btn-danger" onclick="deleteOrderRow('${sOrder}','${sDept}','${sItem}',${isExternal})">حذف</button>` : "";
-                  actionCell = `<td><div style="display:flex; gap:4px; flex-wrap:wrap;">${editBtn}${delBtn}</div></td>`;
+                  actionCell = `<td><div class="actions-inline">${editBtn}${delBtn}</div></td>`;
                 }
               }
               return `<tr class="${checked ? "checked-row" : ""}">
-                ${allowCheck ? `<td style="text-align:center;"><input type="checkbox" class="chk-box" ${checked ? "checked" : ""} ${isDeleted ? "disabled" : ""} onchange="onRowCheck('${sKey}',this.checked,'${viewKey}')" /></td>` : ""}
-                <td>${escapeHtml(r.item)}</td><td><b>${r.qty}</b> ${escapeHtml(r.unit || "")}</td>
-                <td>${escapeHtml(r.note || "-")}</td><td>${statusHtml}</td><td>${escapeHtml(r.sentAt || "-")}</td>${actionCell}
+                ${allowCheck ? `<td style="text-align:center;"><input type="checkbox" class="chk-box" ${checked ? "checked" : ""} ${isDeleted ? "disabled" : ""} onchange="onRowCheckSync(${r.rowIndex},${isExternal},this.checked)" /></td>` : ""}
+                <td>${escapeHtml(r.item)}</td>
+                <td class="nowrap-cell"><b>${r.qty}</b> ${escapeHtml(r.unit || "")}</td>
+                <td>${escapeHtml(r.note || "-")}</td>
+                <td class="nowrap-cell">${statusHtml}</td>
+                <td class="nowrap-cell" dir="ltr">${escapeHtml(r.sentAt || "-")}</td>
+                ${actionCell}
               </tr>`;
             }).join("")}
           </tbody></table></div>
@@ -988,15 +1061,15 @@
 
     function renderVegOrders() {
       if (INITIAL_PAGE === "warehouse") return;
-      document.getElementById("ordersViewVeg").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.veg) || [], "veg_chk", false, INITIAL_PAGE === "admin", INITIAL_PAGE === "admin", false, "veg");
+      document.getElementById("ordersViewVeg").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.veg) || [], false, INITIAL_PAGE === "admin", INITIAL_PAGE === "admin", false, "veg");
     }
     function renderAllOrders() {
       const isWh = INITIAL_PAGE === "warehouse", isAdm = INITIAL_PAGE === "admin";
-      document.getElementById("ordersViewWh").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.wh) || [], "wh_chk", isWh, isWh || isAdm, isWh || isAdm, false, "wh");
+      document.getElementById("ordersViewWh").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.wh) || [], isWh || isAdm, isWh || isAdm, isWh || isAdm, false, "wh");
     }
     function renderExternalOrders() {
       const isWh = INITIAL_PAGE === "warehouse", isAdm = INITIAL_PAGE === "admin", isExt = INITIAL_PAGE === "external";
-      document.getElementById("ordersViewExt").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.external) || [], "ext_chk", isWh || isAdm || isExt, isWh || isAdm, isWh || isAdm, true, "ext");
+      document.getElementById("ordersViewExt").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.external) || [], isWh || isAdm || isExt, isWh || isAdm, isWh || isAdm, true, "ext");
     }
 
     function renderPendingItems() {
@@ -1011,7 +1084,7 @@
           <td><input id="pndItem_t_${i}" value="${escapeHtml(p.item)}" style="width:100%;" /></td>
           <td><input id="pndUnit_t_${i}" value="${escapeHtml(p.unit)}" placeholder="كغ / 100 غ" style="width:110px;" /></td>
           <td>${p.status === "معتمد" ? `<span class="approved-badge">معتمد</span>` : `<span class="pending-badge">بانتظار الاعتماد</span>`}</td>
-          <td><div style="display:flex; gap:4px;">
+          <td><div class="actions-inline">
             <button type="button" class="btn-copy" onclick="approvePending('t',${i},${p.rowIndex},'${escapeHtml(p.dept)}','${escapeHtml(p.type)}')">➤ اعتماد</button>
             <button type="button" class="btn-danger" onclick="deletePending(${p.rowIndex})">حذف</button>
           </div></td>
@@ -1049,18 +1122,45 @@
     function copyVegByDept() {
       const data = (STATE.ordersByDate && STATE.ordersByDate.veg) || [];
       if (!data.length) return showToast("لا توجد طلبات خضار.", true);
-      const grouped = {}; data.forEach(o => { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); });
+      const grouped = {}; data.forEach(o => { if (String(o.status || "").indexOf("حذف") === -1) { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); } });
       const lines = ["🥬 طلب الخضار - " + (SELECTED_DATE || TODAY_STR)];
       Object.keys(grouped).forEach(d => { lines.push("", "📌 *" + d + "*"); grouped[d].forEach(o => lines.push("• " + o.item + ": " + o.qty + " " + (o.unit || ""))); });
       navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("تم النسخ ✅"));
     }
 
+    function syncWarehouseEmailInput() {
+      const box = document.getElementById("warehouseEmailBox");
+      const inp = document.getElementById("warehouseNotifyEmailInput");
+      if (!box || !inp) return;
+      box.classList.toggle("hidden", INITIAL_PAGE !== "admin");
+      if (INITIAL_PAGE === "admin") {
+        inp.value = String(STATE.notifyEmail || "").trim();
+      }
+    }
+
+    function saveWarehouseNotifyEmail() {
+      if (INITIAL_PAGE !== "admin") return showToast("تعديل البريد مقتصر على الإدارة فقط.", true);
+      const inp = document.getElementById("warehouseNotifyEmailInput");
+      const email = inp ? inp.value.trim() : "";
+      gasRpc("saveNotifyEmail", [{ actor: "admin", email }])
+        .withSuccessHandler(res => {
+          showToast((res && res.message) || "تم الحفظ.", !(res && res.ok));
+          if (res && res.ok) {
+            STATE.notifyEmail = res.notifyEmail || "";
+            syncWarehouseEmailInput();
+          }
+        })
+        .withFailureHandler(onRpcError);
+    }
+
     function renderSettingsTables() {
-      if (currentSettingsView === "veg" && INITIAL_PAGE === "admin") {
-        document.getElementById("vegPricesTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>تعديل</th></tr></thead><tbody>${(STATE.vegItems||[]).map((v,i)=>`<tr><td>${escapeHtml(v.name)}</td><td>${escapeHtml(v.unit)}</td><td>${v.price}</td><td><button type="button" class="btn-sm" onclick="openEditItemModal('veg',${i})">تعديل</button></td></tr>`).join("")}</tbody></table></div>`;
+      const isAdmin = INITIAL_PAGE === "admin";
+      syncWarehouseEmailInput();
+      if (currentSettingsView === "veg" && isAdmin) {
+        document.getElementById("vegPricesTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>إجراء</th></tr></thead><tbody>${(STATE.vegItems||[]).map((v,i)=>`<tr><td>${escapeHtml(v.name)}</td><td>${escapeHtml(v.unit)}</td><td>${v.price}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('veg',${i})">تعديل</button><button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('veg',${i})">حذف</button></div></td></tr>`).join("")}</tbody></table></div>`;
       }
       if (currentSettingsView === "wh") {
-        document.getElementById("whStockTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>المتبقي</th><th>المجموعة</th><th>تعديل</th></tr></thead><tbody>${(STATE.whItems||[]).map((w,i)=>`<tr><td>${escapeHtml(w.name)}</td><td>${escapeHtml(w.unit)}</td><td>${w.price}</td><td><b>${w.stock}</b></td><td>${escapeHtml(w.group)}</td><td><button type="button" class="btn-sm" onclick="openEditItemModal('wh',${i})">تعديل</button></td></tr>`).join("")}</tbody></table></div>`;
+        document.getElementById("whStockTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>المتبقي</th><th>المجموعة</th><th>إجراء</th></tr></thead><tbody>${(STATE.whItems||[]).map((w,i)=>`<tr><td>${escapeHtml(w.name)}</td><td>${escapeHtml(w.unit)}</td><td>${w.price}</td><td><b>${w.stock}</b></td><td>${escapeHtml(w.group)}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('wh',${i})">تعديل</button>${isAdmin ? `<button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('wh',${i})">حذف</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
       }
       if (currentSettingsView === "ext") {
         const rows = [];
@@ -1068,8 +1168,33 @@
           (STATE.externalCatalog[dept] || []).forEach(it => rows.push({ dept, group: it.group || "مواد غذائية اخرى", name: it.name, unit: it.unit || "", price: it.price || 0 }));
         });
         STATE._extFlat = rows;
-        document.getElementById("extCatalogTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الطلب</th><th>المجموعة</th><th>الوحدة</th><th>السعر</th><th>تعديل</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dept)}</td><td>${escapeHtml(r.group)}</td><td>${escapeHtml(r.unit)}</td><td>${r.price}</td><td><button type="button" class="btn-sm" onclick="openEditItemModal('ext',${i})">تعديل</button></td></tr>`).join("")}</tbody></table></div>`;
+        document.getElementById("extCatalogTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الطلب</th><th>المجموعة</th><th>الوحدة</th><th>السعر</th><th>إجراء</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dept)}</td><td>${escapeHtml(r.group)}</td><td>${escapeHtml(r.unit)}</td><td>${r.price}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('ext',${i})">تعديل</button>${isAdmin ? `<button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('ext',${i})">حذف</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
       }
+    }
+
+    function confirmDeleteCatalogItem(kind, idx) {
+      if (INITIAL_PAGE !== "admin") return showToast("الحذف مقتصر على الإدارة فقط.", true);
+      let label = "", payload = null;
+      if (kind === "veg") {
+        const v = STATE.vegItems[idx]; if (!v) return;
+        label = v.name; payload = { actor: "admin", kind: "veg", name: v.name, selectedDate: SELECTED_DATE };
+      } else if (kind === "wh") {
+        const w = STATE.whItems[idx]; if (!w) return;
+        label = w.name; payload = { actor: "admin", kind: "wh", name: w.name, selectedDate: SELECTED_DATE };
+      } else {
+        const r = (STATE._extFlat || [])[idx]; if (!r) return;
+        label = `${r.name} (${r.dept})`; payload = { actor: "admin", kind: "ext", name: r.name, dept: r.dept, selectedDate: SELECTED_DATE };
+      }
+      openModal("تأكيد حذف المادة", `هل أنت متأكد من حذف المادة (<b>${escapeHtml(label)}</b>) نهائياً من القائمة؟`, "نعم، حذف", () => {
+        setModalBusy(true, "جاري حذف المادة...");
+        gasRpc("deleteCatalogItem", [payload])
+          .withSuccessHandler(res => {
+            setModalBusy(false); closeModal();
+            showToast(res.message, !res.ok);
+            if (res.ok && res.data) { STATE = res.data; renderSettingsTables(); renderGrid(); }
+          })
+          .withFailureHandler(err => { setModalBusy(false); onRpcError(err); });
+      });
     }
 
     function getAllDeptOptionsHtml(selectedDept) {
@@ -1188,7 +1313,7 @@
           const price = parseFloat(document.getElementById("mPrice").value) || 0;
           closeModal();
           gasRpc("saveExternalCatalogItem", [{ oldDept: r.dept, oldName: r.name, dept, group, name, unit, price }, SELECTED_DATE])
-            .withSuccessHandler(res => { showToast(res.message, !res.ok); if (res.ok && res.data) { STATE = res.data; renderSettingsTables(); renderGrid(); } })
+            .withSuccessHandler(res => { showToast(res.message, !res.ok); if (res.ok && res.data) { STATE = r.data; renderSettingsTables(); renderGrid(); } })
             .withFailureHandler(onRpcError);
         });
       }
@@ -1203,16 +1328,53 @@
     }
     function loadAnalytics() {
       if (INITIAL_PAGE !== "admin") return;
-      const fromDate = document.getElementById("anFromDate").value || "", toDate = document.getElementById("anToDate").value || "", deptFilter = document.getElementById("anDeptFilter").value || "";
+      const fromDate = document.getElementById("anFromDate").value || "";
+      const toDate = document.getElementById("anToDate").value || "";
+      const deptFilter = document.getElementById("anDeptFilter").value || "";
       gasRpc("getAnalyticsData", [currentAnalyticsType, fromDate, toDate, deptFilter])
         .withSuccessHandler(res => {
-          document.getElementById("analyticsBody").innerHTML = `
-            <div class="kpi-grid"><div class="kpi">إجمالي الكميات<b>${(res.totalQty||0).toLocaleString()}</b></div><div class="kpi">إجمالي التكلفة<b>${(res.totalCost||0).toLocaleString()}</b></div></div>
-            <div class="table-wrap"><table><thead><tr><th>الصنف</th><th>الكمية</th><th>التكلفة</th></tr></thead><tbody>${(res.byItem||[]).map(i=>`<tr><td>${escapeHtml(i.item)}</td><td>${i.qty}</td><td>${(i.cost||0).toLocaleString()}</td></tr>`).join("")}</tbody></table></div>`;
+          const kpiHtml = `<div class="kpi-grid">
+            <div class="kpi">إجمالي الكميات<b>${(res.totalQty || 0).toLocaleString()}</b></div>
+            <div class="kpi">إجمالي التكلفة<b>${(res.totalCost || 0).toLocaleString()}</b></div>
+          </div>`;
+
+          if (!deptFilter && res.byDeptDetailed && res.byDeptDetailed.length) {
+            const sectionsHtml = res.byDeptDetailed.map(d => `
+              <div class="dept-analytics-card">
+                <div class="dept-analytics-head">
+                  <span>📌 ${escapeHtml(d.dept)}</span>
+                  <span class="muted">إجمالي القسم: <b>${(d.totalQty || 0).toLocaleString()}</b> | التكلفة: <b>${(d.totalCost || 0).toLocaleString()}</b></span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>الصنف</th><th>الكمية</th><th>التكلفة</th></tr></thead>
+                    <tbody>
+                      ${(d.items || []).map(i => `<tr><td>${escapeHtml(i.item)}</td><td>${i.qty}</td><td>${(i.cost || 0).toLocaleString()}</td></tr>`).join("")}
+                      <tr style="background:var(--card); font-weight:800;">
+                        <td>المجموع الفرعي للقسم</td>
+                        <td>${(d.totalQty || 0).toLocaleString()}</td>
+                        <td>${(d.totalCost || 0).toLocaleString()}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>`).join("");
+            document.getElementById("analyticsBody").innerHTML = kpiHtml + sectionsHtml;
+          } else {
+            document.getElementById("analyticsBody").innerHTML = kpiHtml + `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>الصنف</th><th>الكمية</th><th>التكلفة</th></tr></thead>
+                  <tbody>${(res.byItem || []).map(i => `<tr><td>${escapeHtml(i.item)}</td><td>${i.qty}</td><td>${(i.cost || 0).toLocaleString()}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">لا توجد بيانات مطابقة.</td></tr>`}</tbody>
+                </table>
+              </div>`;
+          }
         })
         .withFailureHandler(onRpcError);
     }
 
+    document.getElementById("brandVersion").textContent = APP_VERSION.replace(/\s+/g, "");
+    document.getElementById("pageVersionFooter").textContent = APP_VERSION;
     applyTheme(getSavedThemeKey());
     applyPagePermissions();
     refreshData();
