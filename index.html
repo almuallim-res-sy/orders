@@ -233,7 +233,10 @@
           <!-- Manual Quick Input (shown for خضار & خارجية, hidden for مستودع) -->
           <div id="manualBox" class="bg-surface rounded-2xl border border-line p-3 space-y-1.5">
             <div>
-              <label for="manualText" class="block text-xs font-bold text-ink">طلب يدوي سريع</label>
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0">draw</span>
+                <label for="manualText" class="block text-xs font-bold text-ink">طلب يدوي سريع</label>
+              </div>
               <p class="text-[11px] text-muted mt-0.5">(اكتب كل مادة في سطر وعدل الكمية في السلة)</p>
             </div>
             <div class="flex items-end gap-2">
@@ -616,7 +619,9 @@
       }
     }
 
+    const DEPT_STORAGE_KEY = "talabati_selected_dept";
     function selectDept(name) {
+      try { localStorage.setItem(DEPT_STORAGE_KEY, name); } catch (e) {}
       const sel = document.getElementById("deptSelect");
       if (sel) sel.value = name;
       document.getElementById("deptLabel").textContent = name;
@@ -681,8 +686,10 @@
     function populateDepartmentSelects(depts) {
       if (!depts || !depts.length) return;
       const posSel = document.getElementById("deptSelect"), cur = posSel.value;
+      let saved = "";
+      try { saved = localStorage.getItem(DEPT_STORAGE_KEY) || ""; } catch (e) {}
       posSel.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-      posSel.value = depts.includes(cur) ? cur : depts[0];
+      posSel.value = depts.includes(cur) ? cur : (saved && depts.includes(saved) ? saved : depts[0]);
       document.getElementById("deptLabel").textContent = posSel.value;
       renderDeptMenuOptions(depts, posSel.value);
 
@@ -859,11 +866,12 @@
       btn.type = "button";
       const entry = cart.find(c => c.name === item.name);
       const isSelected = Boolean(entry && entry.qty > 0);
-      btn.className = `item-btn relative rounded-xl p-2 min-h-[58px] flex flex-col items-center justify-center gap-0.5 text-center border transition-all active:scale-95 ${isSelected ? "bg-primary-soft/55 border-primary" : "bg-surface border-line"}`;
+      const isVeg = cat === "خضار";
+      btn.className = `item-btn relative rounded-xl ${isVeg ? "p-2.5 min-h-[68px]" : "p-2 min-h-[58px]"} flex flex-col items-center justify-center gap-0.5 text-center border transition-all active:scale-95 ${isSelected ? "bg-primary-soft/55 border-primary" : "bg-surface border-line"}`;
       const qtyBadge = isSelected ? `<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sage text-white text-[10px] font-bold flex items-center justify-center tabular-nums">${entry.qty}</span>` : "";
-      const unitDisplay = cat === "خضار" ? (item.unit || getVegUnitByName(item.name)) : (item.unit || "");
+      const unitDisplay = isVeg ? (item.unit || getVegUnitByName(item.name)) : (item.unit || "");
       const stockSuffix = cat === "مستودع" ? `${unitDisplay ? " • " : ""}${Number(item.stock) || 0}` : "";
-      btn.innerHTML = `${qtyBadge}<span class="text-[11px] font-bold text-ink leading-tight">${escapeHtml(item.name)}</span><span class="text-[10px] text-muted tabular-nums">${escapeHtml(unitDisplay)}${stockSuffix}</span>`;
+      btn.innerHTML = `${qtyBadge}<span class="${isVeg ? "text-[13px]" : "text-[11px]"} font-bold text-ink leading-tight">${escapeHtml(item.name)}</span><span class="${isVeg ? "text-[12px]" : "text-[10px]"} text-muted tabular-nums">${escapeHtml(unitDisplay)}${stockSuffix}</span>`;
       btn.onclick = () => addToCartByName(item.name, cat, unitDisplay);
       return btn;
     }
@@ -883,7 +891,7 @@
         }
         if (mainVeg.length) {
           const secAll = document.createElement("section");
-          secAll.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">جميع الخضار</h2>`;
+          secAll.innerHTML = `<h2 class="text-sm font-bold text-muted mb-1.5">جميع الخضار</h2>`;
           const gAll = document.createElement("div");
           gAll.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
           mainVeg.forEach(v => gAll.appendChild(buildItemButton(v, "خضار")));
@@ -892,7 +900,7 @@
         }
         if (leafVeg.length) {
           const secLeaf = document.createElement("section");
-          secLeaf.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">الخضار الورقية</h2>`;
+          secLeaf.innerHTML = `<h2 class="text-sm font-bold text-muted mb-1.5">الخضار الورقية</h2>`;
           const gLeaf = document.createElement("div");
           gLeaf.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
           leafVeg.forEach(v => gLeaf.appendChild(buildItemButton(v, "خضار")));
