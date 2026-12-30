@@ -1,410 +1,476 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>نظام طلبات المطعم الداخلية</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Crect x='16' y='14' width='32' height='38' rx='6' fill='%23FFFFFF'/%3E%3Cpath d='M23 25h18M23 33h18M23 41h11' stroke='%230F766E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='10' fill='%23F59E0B'/%3E%3Cpath d='M42.5 46.2l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Crect x='16' y='14' width='32' height='38' rx='6' fill='%23FFFFFF'/%3E%3Cpath d='M23 25h18M23 33h18M23 41h11' stroke='%230F766E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='10' fill='%23F59E0B'/%3E%3Cpath d='M42.5 46.2l2.4 2.4 4.8-5.2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #EEF2F7;
-      --card: #F4F7FB;
-      --topbar-bg: #F4F7FB;
-      --topbar-btn: #EEF2F7;
-      --topbar-border: #CBD5E1;
-      --topbar-border-width: 1px;
-      --topbar-radius: 20px;
-      --topbar-shadow: 8px 8px 18px rgba(163, 177, 198, 0.45), -8px -8px 18px rgba(255, 255, 255, 0.9);
-      --btn-radius: 14px;
-      --card-shadow: 6px 6px 14px rgba(163, 177, 198, 0.35), -6px -6px 14px rgba(255, 255, 255, 0.85);
-      --primary: #0D9488;
-      --accent: #5EEAD4;
-      --green: #16a34a;
-      --amber: #d97706;
-      --blue: #0284c7;
-      --danger: #dc2626;
-      --border: #DCE3EC;
-      --text: #1E293B;
-      --muted: #64748B;
-      --soft-bg: #E8EEF5;
-    }
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;16&#39; fill=&#39;%23C2410C&#39;/%3E%3Crect x=&#39;16&#39; y=&#39;14&#39; width=&#39;32&#39; height=&#39;38&#39; rx=&#39;6&#39; fill=&#39;%23FFFFFF&#39;/%3E%3Cpath d=&#39;M23 25h18M23 33h18M23 41h11&#39; stroke=&#39;%23C2410C&#39; stroke-width=&#39;3.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Ccircle cx=&#39;46&#39; cy=&#39;46&#39; r=&#39;10&#39; fill=&#39;%234D7C0F&#39;/%3E%3Cpath d=&#39;M42.5 46.2l2.4 2.4 4.8-5.2&#39; fill=&#39;none&#39; stroke=&#39;%23FFFFFF&#39; stroke-width=&#39;2.6&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39;/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ground: '#F6F3EE',
+            surface: '#FFFFFF',
+            'surface-warm': '#EFEAE1',
+            primary: '#C2410C',
+            'primary-soft': '#FFEDD5',
+            'on-primary': '#FFFFFF',
+            sage: '#4D7C0F',
+            'sage-soft': '#ECFCCB',
+            ink: '#292524',
+            muted: '#57534E',
+            line: '#E6DFD5',
+            danger: '#DC2626',
+            'danger-soft': '#FEE2E2'
+          },
+          fontFamily: {
+            sans: ['"Tajawal"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="b78a7510777bfb64===
     * { box-sizing: border-box; }
-
-    button, .nav-btn, .theme-btn, .cat-btn, .item-btn, .step-btn, .note-btn, .del-btn,
-    .btn, .btn-primary, .btn-blue, .btn-copy, .btn-danger, .btn-sm, .theme-item, .filter-pill {
+    button, .nav-btn, .cat-btn, .item-btn, .filter-pill {
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
       user-select: none;
       touch-action: manipulation;
     }
     button:focus:not(:focus-visible) { outline: none; }
-
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-
-    .topbar {
-      background: var(--topbar-bg); color: var(--text); padding: 10px 14px;
-      display: flex; align-items: center; gap: 8px;
-      overflow-x: auto; white-space: nowrap;
-      position: sticky; top: 0; z-index: 20;
-      border: var(--topbar-border-width) solid var(--topbar-border);
-      border-radius: var(--topbar-radius);
-      box-shadow: var(--topbar-shadow);
+    body { font-family: &#34;Tajawal&#34;, system-ui, sans-serif; background: #F6F3EE; color: #292524; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
-    .brand-box {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding-inline-end: 8px; margin-inline-end: 2px;
-      border-inline-end: 1px solid var(--border); flex-shrink: 0;
-    }
-    .brand-logo { width: 32px; height: 32px; flex-shrink: 0; display: block; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
-    .brand-ver { font-size: 10px; font-weight: 700; color: var(--primary); direction: ltr; text-align: right; }
-
-    .nav-btn {
-      background: var(--topbar-btn); color: var(--text); border: 1.5px solid var(--topbar-border);
-      padding: 8px 14px; border-radius: var(--btn-radius); cursor: pointer; font-size: 13px; font-weight: 600;
-      flex-shrink: 0; transition: all 0.15s ease;
-    }
-    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .theme-btn {
-      background: var(--card); color: var(--text); border: 1.5px solid var(--topbar-border);
-      padding: 8px 14px; border-radius: var(--btn-radius); cursor: pointer; font-size: 13px; font-weight: 700;
-      flex-shrink: 0; margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px;
-    }
-
-    .container { max-width: 1240px; margin: 14px auto; padding: 0 12px 32px; }
-    .toast {
-      background: var(--primary); color: #fff; padding: 10px 14px; border-radius: var(--btn-radius);
-      margin-bottom: 12px; display: none; font-size: 14px; font-weight: 600; box-shadow: var(--card-shadow);
-    }
-    .toast.error { background: var(--danger); }
-
-    .pos-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; }
-    @media (max-width: 860px) { .pos-layout { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; box-shadow: var(--card-shadow);
-    }
-    .dept-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-    select, input, textarea {
-      padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--btn-radius);
-      font-size: 14px; background: var(--card); color: var(--text); font-family: inherit;
-    }
-    .cat-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .cat-btn {
-      flex: 1; min-width: 100px; padding: 10px; border: 1.5px solid var(--border);
-      background: var(--soft-bg); color: var(--text); border-radius: var(--btn-radius);
-      font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: var(--card-shadow); transition: all 0.15s ease;
-    }
-    .cat-btn:active { transform: scale(0.98); }
-    .cat-btn.active.veg { background: #dcfce7; border-color: var(--green); color: #166534; }
-    .cat-btn.active.wh { background: #fef3c7; border-color: var(--amber); color: #92400e; }
-    .cat-btn.active.ext { background: #e0f2fe; border-color: var(--blue); color: #075985; }
-    .cat-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .section-label { font-size: 13px; font-weight: 700; color: var(--text); margin: 8px 0 6px; }
-    .group-sep { border: 0; border-top: 2px solid var(--border); margin: 12px 0; }
-
-    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
-    .item-btn {
-      position: relative; background: var(--soft-bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: var(--btn-radius); padding: 14px 5px 6px; text-align: center; cursor: pointer;
-      font-size: 11.5px; font-weight: 600; min-height: 74px; line-height: 1.25; display: flex;
-      flex-direction: column; align-items: center; justify-content: space-between; gap: 3px;
-      overflow-wrap: anywhere; box-shadow: var(--card-shadow); transition: all 0.15s ease;
-    }
-    .item-btn:hover { border-color: var(--primary); }
-    .item-btn:active { transform: scale(0.97); }
-    .item-meta { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: auto; }
-    .unit-sub { font-size: 9.5px; color: var(--muted); }
-    .stock-sub { font-size: 10px; color: var(--text); font-weight: 700; }
-    .qty-badge {
-      position: absolute; top: 3px; right: 3px; background: var(--green); color: #fff;
-      font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 999px;
-    }
-
-    .ext-box { margin-top: 14px; padding: 12px; border: 1px solid var(--border); background: var(--soft-bg); border-radius: 12px; }
-    .ext-box textarea { width: 100%; min-height: 82px; resize: vertical; margin-top: 6px; }
-    .ext-box-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
-
-    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
-    .cart-item { border: 1px solid var(--border); border-radius: 12px; padding: 7px 8px; margin-bottom: 7px; background: var(--soft-bg); }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .cart-name { font-size: 13px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cart-controls { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-    .qty-input { width: 48px; text-align: center; padding: 4px 2px; font-size: 12px; border-radius: 6px; }
-    .step-btn { width: 24px; height: 26px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; cursor: pointer; font-weight: 700; }
-    .note-btn { padding: 4px 7px; border: 1px solid var(--border); background: var(--card); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--primary); }
-    .note-btn.has-note { border-color: var(--primary); }
-    .del-btn { width: 24px; height: 26px; border: none; background: #fee2e2; color: var(--danger); border-radius: 6px; cursor: pointer; font-weight: 700; }
-    .cart-note-line { margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--muted); }
-
-    .btn { padding: 10px 14px; border: none; border-radius: var(--btn-radius); cursor: pointer; font-weight: 700; font-size: 14px; box-shadow: var(--card-shadow); }
-    .btn-primary { background: var(--primary); color: #fff; padding: 11px 14px; font-size: 14px; }
-    .btn-blue { background: var(--blue); color: #fff; padding: 8px 14px; border-radius: var(--btn-radius); border: none; cursor: pointer; font-weight: 700; font-size: 13px; }
-    .btn-copy { background: var(--green); color: #fff; padding: 7px 12px; font-size: 13px; border: none; border-radius: var(--btn-radius); cursor: pointer; font-weight: 700; }
-    .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 12px; border: none; border-radius: var(--btn-radius); cursor: pointer; font-weight: 700; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: var(--btn-radius); border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; min-width: 580px; }
-    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: right; vertical-align: middle; }
-    th { background: var(--soft-bg); }
-    .nowrap-cell { white-space: nowrap; font-size: 11.5px; }
-    .actions-inline { display: flex; gap: 4px; flex-wrap: nowrap; white-space: nowrap; }
-    .checked-row td { text-decoration: line-through; color: var(--muted); background: var(--soft-bg); }
-    .deleted-badge { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .edited-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .approved-badge { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .pending-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .new-badge { display: inline-block; background: #0D9488; color: #fff; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-inline-start: 4px; }
-    .filter-pill {
-      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--primary);
-      background: var(--card); color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .filter-pill.active { background: var(--primary); color: #fff; }
-
-    .pending-cards { display: none; flex-direction: column; gap: 10px; }
-    .pending-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--soft-bg); display: flex; flex-direction: column; gap: 8px; }
-    @media (max-width: 720px) {
-      .pending-table-wrap { display: none; }
-      .pending-cards { display: flex; }
-    }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .kpi { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; box-shadow: var(--card-shadow); }
-    .kpi b { display: block; font-size: 20px; color: var(--primary); margin-top: 4px; }
-    .date-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; background: var(--soft-bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
     .hidden { display: none !important; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .chk-box { width: 18px; height: 18px; cursor: pointer; accent-color: var(--green); }
+    [hidden] { display: none !important; }
+
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 120; min-width: 260px; max-width: calc(100vw - 32px);
+      background: #C2410C; color: #FFFFFF; padding: 10px 16px; border-radius: 16px;
+      display: none; font-size: 13px; font-weight: 700; text-align: center;
+      box-shadow: 0 12px 28px rgba(41, 37, 36, 0.22);
+    }
+    .toast.error { background: #DC2626; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      position: fixed; inset: 0; background: rgba(41, 37, 36, 0.55);
       display: none; align-items: center; justify-content: center; z-index: 100;
       padding: 12px; overflow: hidden;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      background: var(--card); color: var(--text); border-radius: 16px; width: 100%; max-width: 520px;
+      background: #FFFFFF; color: #292524; border-radius: 24px; width: 100%; max-width: 480px;
       max-height: 85dvh; display: flex; flex-direction: column;
-      padding: 16px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.22);
+      padding: 18px; border: 1px solid #E6DFD5; box-shadow: 0 20px 44px rgba(41, 37, 36, 0.24);
     }
-    .modal-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; flex-shrink: 0; }
     #modalBody {
       flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding-inline-end: 2px;
     }
-    .modal-card textarea, .modal-card input, .modal-card select { width: 100%; margin-bottom: 8px; }
-    .modal-card textarea { min-height: 90px; resize: vertical; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; flex-shrink: 0; }
-
-    .confirm-list { display: flex; flex-direction: column; gap: 6px; }
-    .confirm-item { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
-    .confirm-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
-    .confirm-item-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+    .modal-card input, .modal-card select, .modal-card textarea {
+      width: 100%; background: #F6F3EE; border: 1px solid #E6DFD5; border-radius: 12px;
+      padding: 9px 12px; font-size: 13px; color: #292524; margin-bottom: 8px;
+    }
+    .modal-card input:focus, .modal-card select:focus, .modal-card textarea:focus {
+      outline: none; border-color: #C2410C;
+    }
     .hourglass-wrap {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      margin-top: 12px; padding: 10px; border-radius: 10px;
-      background: rgba(13, 148, 136, 0.1); color: var(--primary); font-weight: 700; font-size: 13px;
+      margin-top: 12px; padding: 10px; border-radius: 12px;
+      background: #FFEDD5; color: #C2410C; font-weight: 700; font-size: 13px;
     }
     .hourglass-spin { display: inline-block; font-size: 18px; animation: hgSpin 1.2s infinite ease-in-out; }
     @keyframes hgSpin { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+  ">
+    * { box-sizing: border-box; }
+    button, .nav-btn, .cat-btn, .item-btn, .filter-pill {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    button:focus:not(:focus-visible) { outline: none; }
+    body { font-family: "Tajawal", system-ui, sans-serif; background: #F6F3EE; color: #292524; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .hidden { display: none !important; }
+    [hidden] { display: none !important; }
 
-    .theme-list { display: flex; flex-direction: column; gap: 8px; }
-    .theme-item {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 12px;
-      cursor: pointer; background: var(--soft-bg); color: var(--text);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      text-align: right; font-family: inherit;
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 120; min-width: 260px; max-width: calc(100vw - 32px);
+      background: #C2410C; color: #FFFFFF; padding: 10px 16px; border-radius: 16px;
+      display: none; font-size: 13px; font-weight: 700; text-align: center;
+      box-shadow: 0 12px 28px rgba(41, 37, 36, 0.22);
     }
-    .theme-item.active { border-color: var(--primary); background: var(--card); }
-    .theme-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .theme-dot { width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0; border: 1.5px solid rgba(15,23,42,0.18); }
-    .theme-item-name { font-size: 14px; font-weight: 700; }
-    .theme-item-sub { font-size: 11.5px; color: var(--muted); }
-    .theme-check { font-size: 13px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
-    .ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+    .toast.error { background: #DC2626; }
 
-    .page-version {
-      text-align: center; font-size: 11px; color: var(--muted);
-      padding: 8px 12px 24px; letter-spacing: 0.04em;
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(41, 37, 36, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 100;
+      padding: 12px; overflow: hidden;
     }
-    .dept-analytics-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      margin-bottom: 12px; background: var(--soft-bg);
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; color: #292524; border-radius: 24px; width: 100%; max-width: 480px;
+      max-height: 751px; display: flex; flex-direction: column;
+      padding: 18px; border: 1px solid #E6DFD5; box-shadow: 0 20px 44px rgba(41, 37, 36, 0.24);
     }
-    .dept-analytics-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 6px; font-size: 14px; font-weight: 800;
+    #modalBody {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding-inline-end: 2px;
     }
+    .modal-card input, .modal-card select, .modal-card textarea {
+      width: 100%; background: #F6F3EE; border: 1px solid #E6DFD5; border-radius: 12px;
+      padding: 9px 12px; font-size: 13px; color: #292524; margin-bottom: 8px;
+    }
+    .modal-card input:focus, .modal-card select:focus, .modal-card textarea:focus {
+      outline: none; border-color: #C2410C;
+    }
+    .hourglass-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 12px; padding: 10px; border-radius: 12px;
+      background: #FFEDD5; color: #C2410C; font-weight: 700; font-size: 13px;
+    }
+    .hourglass-spin { display: inline-block; font-size: 18px; animation: hgSpin 1.2s infinite ease-in-out; }
+    @keyframes hgSpin { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
   </style>
 </head>
-<body>
+<body class="bg-ground text-ink antialiased">
 
-  <div class="topbar">
-    <div class="brand-box">
-      <svg class="brand-logo" id="brandLogoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="شعار نظام الطلبات">
-        <rect width="64" height="64" rx="16" fill="#0F766E"/>
-        <rect x="16" y="14" width="32" height="38" rx="6" fill="#FFFFFF"/>
-        <path d="M23 25h18M23 33h18M23 41h11" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="46" cy="46" r="10" fill="#F59E0B"/>
-        <path d="M42.5 46.2l2.4 2.4 4.8-5.2" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="brand-text">
-        <span class="brand-title">نظام الطلبات</span>
-        <span class="brand-ver" id="brandVersion">V1.3</span>
-      </div>
-    </div>
+  <div id="toast" class="toast"></div>
 
-    <button id="btn-tab-pos" class="nav-btn active" onclick="switchTab('pos', this)">✍️ شاشة الطلب اليومي</button>
-    <button id="btn-tab-orders" class="nav-btn" onclick="switchTab('orders', this)">🖥️ عرض جميع الطلبات اليومية</button>
-    <button id="btn-tab-pendingItems" class="nav-btn hidden" onclick="switchTab('pendingItems', this)">✅ اعتماد المواد اليدوية</button>
-    <button id="btn-tab-settings" class="nav-btn hidden" onclick="switchTab('settings', this)">⚙️ تعديل المواد</button>
-    <button id="btn-tab-analytics" class="nav-btn hidden" onclick="switchTab('analytics', this)">📊 التحليلات</button>
-    <button type="button" class="theme-btn" onclick="openThemeModal()">
-      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.6 0 2.5-1.2 2.5-2.5 0-1-.6-1.8-1.2-2.5-.6-.7-1.2-1.5-1.2-2.5C12.1 11.6 13.5 10 15.5 10H18a3 3 0 0 0 3-3 9 9 0 0 0-9-7z"/></svg>
-      <span>الثيمات</span>
-    </button>
-  </div>
-
-  <div class="container">
-    <div id="toast" class="toast"></div>
-
-    <!-- شاشة الطلب اليومي -->
-    <div id="tab-pos">
-      <div class="pos-layout">
-        <div class="card">
-          <div class="dept-bar">
-            <label><b>القسم:</b></label>
-            <select id="deptSelect" onchange="applyDepartmentRestrictions(true)"></select>
-            <span id="deptRuleHint" class="muted"></span>
-            <span id="lockHint" class="muted"></span>
-          </div>
-          <div class="cat-tabs">
-            <button id="btnCatVeg" class="cat-btn active veg" onclick="setCategory('خضار')">🥬 الخضار</button>
-            <button id="btnCatWh" class="cat-btn wh" onclick="setCategory('مستودع')">📦 مستودع</button>
-            <button id="btnCatExt" class="cat-btn ext" onclick="setCategory('خارجية')">🌐 طلبات خارجية</button>
-          </div>
-          <div id="itemsGrid"><p class="muted">جاري تحميل الأصناف...</p></div>
+  <div class="min-h-[884px] w-full max-w-md lg:max-w-5xl mx-auto flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header & Navigation -->
+    <header class="px-4 pt-4 pb-2 space-y-2.5">
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxYLVhRWd8ZXZ6M0J4jPnfqDRBiaYbueHtiy6SGfEX_nwhBCh9tYGimRzcCvfF_UKSNrsZWQIjOOKpNcZRTeUQuWZWHeCNhVZRNdg5r5wbK5O2xvXJDEaawLM5Wy_H4eNxti7nrhvi3caHFAQq2PBGcZewUWIq9FuIITrW4LuUL_hd4FgZElthJIQI1_Bn0nzvmxROOQ55Q94GZ84xvhpU1hqAE-YQWS48Cm2q5QelfjtnYsrGgF0MunlL43JFo0fY0g" onerror="this.style.display=&#39;none&#39;; document.getElementById(&#39;logoFallback&#39;).classList.remove(&#39;hidden&#39;);" alt="شعار نظام الطلبات" class="w-9 h-9 rounded-full object-cover border border-line shrink-0" data-stitch-original-src="c0101001e1bf8cbd===images/logo_terracotta_monogram.jpg">
+        <div id="logoFallback" class="hidden w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 border border-line">
+          <span class="material-symbols-outlined text-[18px]">restaurant</span>
         </div>
 
-        <div class="card">
-          <div class="cart-header">
-            <div>
-              <b>🛒 سلة الطلب</b>
-              <div id="cartTypeBadge" class="muted">اختر خضار أو مستودع أو طلبات خارجية</div>
+        <nav aria-label="أقسام النظام" class="flex flex-wrap items-center gap-1.5 flex-1">
+          <button type="button" id="btn-tab-pos" onclick="switchTab(&#39;pos&#39;, this)" class="nav-btn px-2.5 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold transition-colors">طلبية اليوم</button>
+          <button type="button" id="btn-tab-orders" onclick="switchTab(&#39;orders&#39;, this)" class="nav-btn px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors">جميع الطلبات</button>
+          <button type="button" id="btn-tab-pendingItems" onclick="switchTab(&#39;pendingItems&#39;, this)" class="nav-btn hidden px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors">الاعتماد</button>
+          <button type="button" id="btn-tab-settings" onclick="switchTab(&#39;settings&#39;, this)" class="nav-btn hidden px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors">تعديل المواد</button>
+          <button type="button" id="btn-tab-analytics" onclick="switchTab(&#39;analytics&#39;, this)" class="nav-btn hidden px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors">التحليلات</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== TAB 1: شاشة الطلب اليومي ===================== -->
+    <div id="tab-pos" class="flex-1 flex flex-col">
+      <div class="px-4 pb-2 space-y-3">
+        <!-- Page Header Card -->
+        <div class="bg-surface rounded-3xl border border-line p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">restaurant_menu</span>
             </div>
-            <button type="button" class="btn-danger" onclick="clearCart()">🧹 مسح السلة</button>
+            <div>
+              <h1 class="text-sm font-extrabold text-ink">طلبية اليوم</h1>
+              <!-- Hidden select synced with custom dropdown -->
+              <select id="deptSelect" class="hidden" onchange="applyDepartmentRestrictions(true)"></select>
+              <div class="relative mt-1" id="deptDropdownWrap">
+                <button type="button" id="deptBtn" onclick="toggleDeptMenu()" aria-haspopup="listbox" aria-expanded="false" class="bg-ground border border-line rounded-xl px-2.5 py-1 inline-flex items-center gap-1.5 text-xs font-bold text-ink active:scale-95 transition-transform">
+                  <span class="text-muted font-medium">القسم:</span>
+                  <span id="deptLabel" class="text-primary">المطبخ</span>
+                  <span class="material-symbols-outlined text-[16px] text-primary">expand_more</span>
+                </button>
+                <div id="deptMenu" hidden role="listbox" class="absolute top-full right-0 mt-1.5 w-44 bg-surface rounded-2xl border border-line shadow-xl py-1.5 z-30"></div>
+              </div>
+              <div id="deptRuleHint" class="text-[11px] text-primary font-bold mt-1 hidden"></div>
+            </div>
           </div>
-          <div id="cartList"><p class="muted">اضغط على أي صنف لإضافته إلى السلة.</p></div>
-          <button type="button" class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="sendCurrentOrder()">➤ إرسال الطلب</button>
+
+          <button type="button" onclick="switchTab(&#39;orders&#39;, document.getElementById(&#39;btn-tab-orders&#39;))" class="px-3 py-2 rounded-2xl bg-surface-warm text-ink text-xs font-bold flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-[16px]">history</span>
+            <span>الطلبات</span>
+          </button>
         </div>
+
+        <!-- 3 Visual Category Cards -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnCatVeg" type="button" onclick="setCategory(&#39;خضار&#39;)" class="cat-btn rounded-2xl p-2.5 bg-surface border-2 border-primary text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-primary">eco</span>
+            <span class="text-xs font-bold text-ink">الخضار</span>
+          </button>
+          <button id="btnCatWh" type="button" onclick="setCategory(&#39;مستودع&#39;)" class="cat-btn rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">inventory_2</span>
+            <span class="text-xs font-semibold text-muted">المستودع</span>
+          </button>
+          <button id="btnCatExt" type="button" onclick="setCategory(&#39;خارجية&#39;)" class="cat-btn rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
+            <span class="text-xs font-semibold text-muted">خارجية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Grid + Cart Layout (Stacked on Mobile, 2-Col on Desktop) -->
+      <div class="flex-1 flex flex-col lg:grid lg:grid-cols-12 lg:gap-4 lg:items-start lg:px-4">
+        <!-- Items Grid & Manual Box -->
+        <main class="px-4 lg:px-0 pt-2 pb-2 space-y-4 lg:col-span-7">
+          <div id="itemsGrid" class="space-y-4">
+            <p class="text-xs text-muted text-center py-6">جاري تحميل الأصناف...</p>
+          </div>
+
+          <!-- Manual Quick Input (shown for خضار & خارجية, hidden for مستودع) -->
+          <div id="manualBox" class="bg-surface rounded-2xl border border-line p-3 space-y-1.5">
+            <div>
+              <label for="manualText" class="block text-xs font-bold text-ink">طلب يدوي سريع</label>
+              <p class="text-[11px] text-muted mt-0.5">(اكتب كل مادة في سطر وعدل الكمية في السلة)</p>
+            </div>
+            <div class="flex items-end gap-2">
+              <textarea id="manualText" rows="2" placeholder="اكتب اسم المادة..." class="flex-1 bg-ground border border-line rounded-xl py-2 px-3 text-xs text-ink placeholder:text-muted focus:border-primary focus:ring-0 resize-none"></textarea>
+              <button type="button" onclick="convertLinesToCart()" class="px-3.5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold shrink-0">
+                + إضافة
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <!-- Docked Interactive Cart Drawer -->
+        <aside class="sticky bottom-0 lg:top-4 z-40 mt-4 lg:mt-2 bg-surface rounded-t-3xl lg:rounded-3xl border-t lg:border border-line shadow-2xl lg:shadow-sm px-4 pt-3 pb-4 lg:col-span-5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0">shopping_bag</span>
+              <span class="text-xs font-extrabold text-ink truncate" id="cartHeader">سلة الطلب (0 أصناف)</span>
+              <span id="lockHint" class="hidden px-2 py-0.5 rounded-full bg-primary-soft text-primary text-[10px] font-bold shrink-0"></span>
+            </div>
+            <button type="button" onclick="clearCart()" class="text-[11px] font-bold text-danger shrink-0">إفراغ</button>
+          </div>
+
+          <div id="cartList" class="space-y-1.5 max-h-32 lg:max-h-80 overflow-y-auto mb-3">
+            <p class="text-[11px] text-muted py-2 text-center">اضغط على أي صنف لإضافته إلى السلة</p>
+          </div>
+
+          <button type="button" onclick="sendCurrentOrder()" class="w-full py-3 rounded-2xl bg-primary text-on-primary text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.99] transition-transform">
+            <span class="material-symbols-outlined text-[17px]">check_circle</span>
+            <span>تأكيد وإرسال الطلب</span>
+          </button>
+        </aside>
       </div>
     </div>
 
-    <!-- عرض جميع الطلبات اليومية -->
-    <div id="tab-orders" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h3>🖥️ عرض جميع الطلبات اليومية</h3>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <input type="date" id="ordersDateInput" onchange="syncDateAndLoad(this.value)" />
-          <button type="button" class="btn-sm" onclick="setYesterdayDate()">طلبية أمس</button>
-          <button id="btnCopyVegOrder" type="button" class="btn-copy hidden" onclick="copyVegByDept()">📋 نسخ الخضار</button>
+    <!-- ===================== TAB 2: جميع الطلبات ===================== -->
+    <div id="tab-orders" class="hidden flex-1 flex flex-col pb-10">
+      <div class="px-4 pb-2 space-y-2.5">
+        <div class="bg-surface rounded-3xl border border-line p-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">list_alt</span>
+            </div>
+            <div>
+              <h1 class="text-sm font-extrabold text-ink leading-tight">جميع الطلبات</h1>
+              <p class="text-[11px] font-medium text-muted">متابعة وتعديل الطلبات اليومية</p>
+            </div>
+          </div>
+          <button id="btnCopyVegOrder" type="button" onclick="copyVegByDept()" class="hidden px-3 py-2 rounded-2xl bg-primary-soft border border-primary/25 text-primary text-xs font-bold flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-[15px]">content_copy</span>
+            <span>نسخ الخضار</span>
+          </button>
+        </div>
+
+        <!-- Date & Filter Row -->
+        <div class="flex items-center gap-2">
+          <input type="date" id="ordersDateInput" onchange="syncDateAndLoad(this.value)" class="flex-1 bg-surface border border-line rounded-2xl py-2 px-3 text-xs font-bold text-ink focus:border-primary focus:ring-0 tabular-nums">
+          <button type="button" onclick="setYesterdayDate()" class="px-3 py-2 rounded-2xl bg-surface-warm border border-line text-xs font-bold text-ink shrink-0">
+            طلبية أمس
+          </button>
+          <button id="uncheckedFilterBtn" type="button" onclick="toggleCurrentUncheckedFilter()" class="hidden px-3 py-2 rounded-2xl bg-surface border border-line text-xs font-bold text-muted shrink-0">
+            غير مشطوب
+          </button>
+        </div>
+
+        <!-- 3 Visual Category Cards -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnViewVeg" type="button" onclick="setOrdersView(&#39;veg&#39;)" class="rounded-2xl p-2.5 bg-surface border-2 border-primary text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-primary">eco</span>
+            <span class="text-xs font-bold text-ink">الخضار</span>
+          </button>
+          <button id="btnViewWh" type="button" onclick="setOrdersView(&#39;wh&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">inventory_2</span>
+            <span class="text-xs font-semibold text-muted">المستودع</span>
+          </button>
+          <button id="btnViewExt" type="button" onclick="setOrdersView(&#39;ext&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
+            <span class="text-xs font-semibold text-muted">الخارجية</span>
+          </button>
         </div>
       </div>
-      <div class="cat-tabs" style="margin-top:12px;">
-        <button id="btnViewVeg" class="cat-btn active veg" onclick="setOrdersView('veg')">🥬 الخضار</button>
-        <button id="btnViewWh" class="cat-btn wh" onclick="setOrdersView('wh')">📦 المستودع</button>
-        <button id="btnViewExt" class="cat-btn ext" onclick="setOrdersView('ext')">🌐 الخارجية</button>
-      </div>
-      <div id="ordersViewVeg"></div>
-      <div id="ordersViewWh" class="hidden"></div>
-      <div id="ordersViewExt" class="hidden"></div>
+
+      <main class="flex-1 px-4 pt-2 space-y-4">
+        <div id="ordersViewVeg" class="space-y-4"></div>
+        <div id="ordersViewWh" class="hidden space-y-4"></div>
+        <div id="ordersViewExt" class="hidden space-y-4"></div>
+      </main>
     </div>
 
-    <!-- اعتماد المواد اليدوية -->
-    <div id="tab-pendingItems" class="card hidden">
-      <h3>✅ اعتماد المواد اليدوية</h3>
-      <p class="muted">حرر اسم المادة ونوع الكمية ثم اعتمدها لتصبح مادة رسمية للقسم، أو احذفها.</p>
-      <div id="pendingItemsContainer"></div>
+    <!-- ===================== TAB 3: اعتماد المواد اليدوية ===================== -->
+    <div id="tab-pendingItems" class="hidden flex-1 flex flex-col pb-10">
+      <div class="px-4 pb-2">
+        <div class="bg-surface rounded-3xl border border-line p-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">verified</span>
+            </div>
+            <div>
+              <h1 class="text-sm font-extrabold text-ink leading-tight">اعتماد المواد اليدوية</h1>
+              <p class="text-[11px] font-medium text-muted">حرر الاسم والوحدة ثم اعتمدها للقسم</p>
+            </div>
+          </div>
+          <span id="pendingBadge" class="px-2.5 py-1 rounded-full bg-primary-soft text-primary text-[11px] font-bold tabular-nums shrink-0">0 بانتظار الاعتماد</span>
+        </div>
+      </div>
+
+      <main id="pendingItemsContainer" class="flex-1 px-4 pt-2 space-y-3"></main>
     </div>
 
-    <!-- تعديل المواد المدمج -->
-    <div id="tab-settings" class="card hidden">
-      <h3>⚙️ تعديل المواد</h3>
-      <div class="cat-tabs">
-        <button id="btnSetVeg" class="cat-btn active veg" onclick="setSettingsView('veg')">🥬 مواد الخضار</button>
-        <button id="btnSetWh" class="cat-btn wh" onclick="setSettingsView('wh')">📦 مواد المستودع</button>
-        <button id="btnSetExt" class="cat-btn ext" onclick="setSettingsView('ext')">🌐 مواد الطلبات الخارجية</button>
-      </div>
+    <!-- ===================== TAB 4: تعديل المواد والإعدادات ===================== -->
+    <div id="tab-settings" class="hidden flex-1 flex flex-col pb-10">
+      <div class="px-4 pb-2 space-y-2.5">
+        <div class="bg-surface rounded-3xl border border-line p-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">tune</span>
+            </div>
+            <div>
+              <h1 class="text-sm font-extrabold text-ink leading-tight">تعديل المواد والإعدادات</h1>
+              <p class="text-[11px] font-medium text-muted">الأسعار، المخزون، وإشعارات البريد</p>
+            </div>
+          </div>
+          <button type="button" onclick="openAddItemModal(currentSettingsView)" class="px-3 py-2 rounded-2xl bg-primary-soft border border-primary/25 text-primary text-xs font-bold flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>مادة جديدة</span>
+          </button>
+        </div>
 
-      <!-- إعدادات بريد المستودع (للإدارة فقط) -->
-      <div id="warehouseEmailBox" class="ext-box hidden" style="margin-bottom:14px;">
-        <b>📧 بريد موظف المستودع (إشعارات الطلبات الجديدة)</b>
-        <div class="muted">عند إرسال طلب مستودع أو طلب خارجي، يتم إرسال إشعار منسق إلى هذا البريد (يمكن وضع أكثر من بريد مفصول بفاصلة).</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <input type="email" id="warehouseNotifyEmailInput" placeholder="warehouse@example.com" style="flex:1; min-width:220px;" />
-          <button type="button" class="btn-blue" onclick="saveWarehouseNotifyEmail()">حفظ البريد</button>
+        <!-- 3 Visual Category Cards -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnSetVeg" type="button" onclick="setSettingsView(&#39;veg&#39;)" class="rounded-2xl p-2.5 bg-surface border-2 border-primary text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-primary">eco</span>
+            <span class="text-xs font-bold text-ink">الخضار</span>
+          </button>
+          <button id="btnSetWh" type="button" onclick="setSettingsView(&#39;wh&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">inventory_2</span>
+            <span class="text-xs font-semibold text-muted">المستودع</span>
+          </button>
+          <button id="btnSetExt" type="button" onclick="setSettingsView(&#39;ext&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
+            <span class="text-xs font-semibold text-muted">الخارجية</span>
+          </button>
         </div>
       </div>
 
-      <div id="settingsViewVeg">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <b>🥬 مواد وأسعار الخضار</b>
-          <button type="button" class="btn-copy" onclick="openAddItemModal('veg')">+ إضافة مادة جديدة</button>
-        </div>
-        <div id="vegPricesTable"></div>
-      </div>
+      <main class="flex-1 px-4 pt-2 space-y-4">
+        <!-- Warehouse Email Card (Admin Only) -->
+        <section id="warehouseEmailBox" class="hidden rounded-3xl bg-surface border border-line p-3.5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+            <h2 class="text-xs font-extrabold text-ink">بريد إشعارات المستودع (للإدارة)</h2>
+          </div>
+          <p class="text-[11px] text-muted">يرسل تنبيه عند إرسال طلب مستودع أو خارجي جديد (يمكن وضع أكثر من بريد مفصول بفاصلة).</p>
+          <div class="flex items-center gap-2">
+            <input type="email" id="warehouseNotifyEmailInput" placeholder="warehouse@example.com" dir="ltr" class="flex-1 bg-ground border border-line rounded-xl py-2 px-3 text-xs text-ink focus:border-primary focus:ring-0">
+            <button type="button" onclick="saveWarehouseNotifyEmail()" class="px-3.5 py-2 rounded-xl bg-primary-soft border border-primary/25 text-primary text-xs font-bold shrink-0">
+              حفظ
+            </button>
+          </div>
+        </section>
 
-      <div id="settingsViewWh" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <b>📦 مواد المستودع</b>
-          <button type="button" class="btn-copy" onclick="openAddItemModal('wh')">+ إضافة مادة جديدة</button>
+        <div id="settingsViewVeg">
+          <div id="vegPricesTable" class="space-y-2"></div>
         </div>
-        <div id="whStockTable"></div>
-      </div>
-
-      <div id="settingsViewExt" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <b>🌐 مواد الطلبات الخارجية</b>
-          <button type="button" class="btn-copy" onclick="openAddItemModal('ext')">+ إضافة مادة جديدة</button>
+        <div id="settingsViewWh" class="hidden">
+          <div id="whStockTable" class="space-y-2"></div>
         </div>
-        <div id="extCatalogTable"></div>
-      </div>
+        <div id="settingsViewExt" class="hidden">
+          <div id="extCatalogTable" class="space-y-2"></div>
+        </div>
+      </main>
     </div>
 
-    <!-- التحليلات المدمجة -->
-    <div id="tab-analytics" class="card hidden">
-      <h3>📊 التحليلات</h3>
-      <div class="cat-tabs">
-        <button id="btnAnVeg" class="cat-btn active veg" onclick="setAnalyticsType('خضار')">🥬 تحليل الخضار</button>
-        <button id="btnAnWh" class="cat-btn wh" onclick="setAnalyticsType('مستودع')">📦 تحليل المستودع</button>
-        <button id="btnAnExt" class="cat-btn ext" onclick="setAnalyticsType('خارجية')">🌐 تحليل الطلبات الخارجية</button>
+    <!-- ===================== TAB 5: التحليلات ===================== -->
+    <div id="tab-analytics" class="hidden flex-1 flex flex-col pb-10">
+      <div class="px-4 pb-2 space-y-2.5">
+        <div class="bg-surface rounded-3xl border border-line p-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">analytics</span>
+            </div>
+            <div>
+              <h1 class="text-sm font-extrabold text-ink leading-tight">التحليلات والتكاليف</h1>
+              <p class="text-[11px] font-medium text-muted">استهلاك الأقسام حسب الفترة</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-sage-soft text-sage text-[11px] font-bold">الإدارة</span>
+        </div>
+
+        <!-- 3 Visual Category Cards -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnAnVeg" type="button" onclick="setAnalyticsType(&#39;خضار&#39;)" class="rounded-2xl p-2.5 bg-surface border-2 border-primary text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-primary">eco</span>
+            <span class="text-xs font-bold text-ink">الخضار</span>
+          </button>
+          <button id="btnAnWh" type="button" onclick="setAnalyticsType(&#39;مستودع&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">inventory_2</span>
+            <span class="text-xs font-semibold text-muted">المستودع</span>
+          </button>
+          <button id="btnAnExt" type="button" onclick="setAnalyticsType(&#39;خارجية&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
+            <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
+            <span class="text-xs font-semibold text-muted">الخارجية</span>
+          </button>
+        </div>
       </div>
-      <div class="date-filter-bar">
-        <label>من:</label><input type="date" id="anFromDate" />
-        <label>إلى:</label><input type="date" id="anToDate" />
-        <label>القسم:</label><select id="anDeptFilter"><option value="">كل الأقسام</option></select>
-        <button type="button" class="btn-copy" onclick="loadAnalytics()">عرض التحليل</button>
-      </div>
-      <div id="analyticsBody"></div>
+
+      <main class="flex-1 px-4 pt-2 space-y-4">
+        <section class="rounded-3xl bg-surface border border-line p-3.5 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-muted mb-1">من تاريخ</label>
+              <input type="date" id="anFromDate" class="w-full bg-ground border border-line rounded-xl py-1.5 px-2.5 text-xs text-ink focus:border-primary focus:ring-0 tabular-nums">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-muted mb-1">إلى تاريخ</label>
+              <input type="date" id="anToDate" class="w-full bg-ground border border-line rounded-xl py-1.5 px-2.5 text-xs text-ink focus:border-primary focus:ring-0 tabular-nums">
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="anDeptFilter" class="flex-1 bg-ground border border-line rounded-xl py-2 px-3 text-xs font-bold text-ink focus:border-primary focus:ring-0">
+              <option value>كل الأقسام</option>
+            </select>
+            <button type="button" onclick="loadAnalytics()" class="px-4 py-2 rounded-xl bg-primary-soft border border-primary/25 text-primary text-xs font-extrabold shrink-0">
+              عرض التحليل
+            </button>
+          </div>
+        </section>
+
+        <div id="analyticsBody" class="space-y-4"></div>
+      </main>
     </div>
+
+    <footer class="text-center text-[11px] text-muted py-4" id="pageVersionFooter" dir="ltr">V 1.3</footer>
   </div>
-
-  <footer class="page-version" id="pageVersionFooter" dir="ltr">V 1.3</footer>
 
   <!-- مودال موحد -->
-  <div id="uiModal" class="modal-backdrop" onclick="if(event.target===this && !isModalBusy)closeModal()">
+  <div id="uiModal" class="modal-backdrop" onclick="if(event.target===this &amp;&amp; !isModalBusy)closeModal()">
     <div class="modal-card">
-      <div class="modal-title" id="modalTitle"></div>
-      <div id="modalBody"></div>
-      <div class="modal-actions" id="modalActions">
-        <button type="button" class="btn-sm" id="modalCancelBtn" onclick="closeModal()">إلغاء</button>
-        <button type="button" class="btn-blue" id="modalConfirmBtn">حفظ</button>
+      <div class="text-sm font-extrabold text-ink mb-3 shrink-0" id="modalTitle"></div>
+      <div id="modalBody" class="text-xs text-ink"></div>
+      <div class="flex items-center justify-end gap-2 mt-4 shrink-0" id="modalActions">
+        <button type="button" id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-surface-warm border border-line text-ink text-xs font-bold">إلغاء</button>
+        <button type="button" id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold">حفظ</button>
       </div>
     </div>
   </div>
@@ -427,66 +493,16 @@
     const WAREHOUSE_ONLY_DEPTS = ["الصالة", "الكاش"];
     const BUNDLE_VEG_KEYWORDS = ["جرجير", "بقدونس", "نعنع", "بقلة", "كزبرة", "خس"];
 
-    const THEMES = {
-      soft_atelier: {
-        label: "Soft UI Atelier",
-        badge: "الافتراضي • نيومورفيزم خفيف",
-        midColor: "#0D9488",
-        bg: "#EEF2F7", card: "#F4F7FB", softBg: "#E8EEF5",
-        topbarBg: "#F4F7FB", topbarBtn: "#EEF2F7", topbarBorder: "#CBD5E1",
-        topbarBorderWidth: "1px", topbarRadius: "20px",
-        topbarShadow: "8px 8px 18px rgba(163, 177, 198, 0.45), -8px -8px 18px rgba(255, 255, 255, 0.9)",
-        btnRadius: "14px",
-        cardShadow: "6px 6px 14px rgba(163, 177, 198, 0.35), -6px -6px 14px rgba(255, 255, 255, 0.85)",
-        primary: "#0D9488", accent: "#5EEAD4", text: "#1E293B", muted: "#64748B", border: "#DCE3EC"
-      },
-      azure_pill: {
-        label: "Azure Pill Frame",
-        badge: "كبسولي • إطار أزرق ناعم",
-        midColor: "#0284C7",
-        bg: "#F8FAFC", card: "#FFFFFF", softBg: "#F1F5F9",
-        topbarBg: "#FFFFFF", topbarBtn: "#FFFFFF", topbarBorder: "#0EA5E9",
-        topbarBorderWidth: "2.5px", topbarRadius: "999px",
-        topbarShadow: "0 6px 20px rgba(14, 165, 233, 0.14)",
-        btnRadius: "999px", cardShadow: "0 2px 8px rgba(15, 23, 42, 0.05)",
-        primary: "#0284C7", accent: "#38BDF8", text: "#0F172A", muted: "#475569", border: "#CBD5E1"
-      },
-      lagoon: {
-        label: "Astral Lagoon",
-        badge: "محيطي • هادئ",
-        midColor: "#4CA7A1",
-        bg: "#E6D6EA", card: "#FFFFFF", softBg: "#F3F8F8",
-        topbarBg: "#002B36", topbarBtn: "#1F5F63", topbarBorder: "#4CA7A1",
-        primary: "#1F5F63", accent: "#A6D6C9", text: "#002B36", muted: "#1F5F63", border: "#C8DDDD"
-      },
-      jade: {
-        label: "Jade Whisper",
-        badge: "زمردي • متوازن",
-        midColor: "#71A897",
-        bg: "#ECF3E9", card: "#FFFFFF", softBg: "#F5F9F4",
-        topbarBg: "#1B2E28", topbarBtn: "#336B5C", topbarBorder: "#71A897",
-        primary: "#336B5C", accent: "#B6D8C7", text: "#1B2E28", muted: "#336B5C", border: "#CBE0D6"
-      },
-      velvet: {
-        label: "Velvet Twilight",
-        badge: "ملكي • بنفسجي",
-        midColor: "#683F7C",
-        bg: "#D8C8E6", card: "#FFFFFF", softBg: "#F6F2FA",
-        topbarBg: "#1A1331", topbarBtn: "#3A2257", topbarBorder: "#683F7C",
-        primary: "#683F7C", accent: "#9A78A6", text: "#1A1331", muted: "#3A2257", border: "#C8B8DA"
-      },
-      amber: {
-        label: "Amber Mirage",
-        badge: "كهرماني • دافئ",
-        midColor: "#D99A4E",
-        bg: "#FFF3E0", card: "#FFFFFF", softBg: "#FFF9F0",
-        topbarBg: "#4A2C1A", topbarBtn: "#A35C1E", topbarBorder: "#D99A4E",
-        primary: "#A35C1E", accent: "#EBC89C", text: "#4A2C1A", muted: "#A35C1E", border: "#EBD5B7"
-      }
+    let STATE = {
+      departments: ["المطبخ", "المشوى", "الفرن", "الملحمة", "الصالة", "الكاش"],
+      vegItems: [],
+      whItems: [],
+      externalCatalog: {},
+      pendingItems: [],
+      ordersByDate: { veg: [], wh: [], external: [] }
     };
-
-    let STATE = { departments: ["المطبخ", "المشوى", "الفرن", "الملحمة", "الصالة", "الكاش"], vegItems: [], whItems: [], externalCatalog: {}, pendingItems: [], ordersByDate: { veg: [], wh: [], external: [] } };
     let TODAY_STR = "", SELECTED_DATE = "", currentCat = "خضار", lockedOrderType = null, cart = [];
+    let editingNoteIdx = null;
     let currentOrdersView = "veg", currentSettingsView = "veg", currentAnalyticsType = "خضار", modalCallback = null;
     let isModalBusy = false;
     let onlyUncheckedWh = false, onlyUncheckedExt = false;
@@ -508,63 +524,17 @@
       return runner;
     }
 
-    function getSavedThemeKey() {
-      try { const k = localStorage.getItem("site_theme_key"); return (k && THEMES[k]) ? k : "soft_atelier"; }
-      catch (e) { return "soft_atelier"; }
-    }
-
-    function applyTheme(key) {
-      const resolvedKey = THEMES[key] ? key : "soft_atelier";
-      const t = THEMES[resolvedKey];
-      const r = document.documentElement.style;
-      r.setProperty("--bg", t.bg);
-      r.setProperty("--card", t.card);
-      r.setProperty("--soft-bg", t.softBg);
-      r.setProperty("--topbar-bg", t.topbarBg);
-      r.setProperty("--topbar-btn", t.topbarBtn);
-      r.setProperty("--topbar-border", t.topbarBorder);
-      r.setProperty("--topbar-border-width", t.topbarBorderWidth || "1px");
-      r.setProperty("--topbar-radius", t.topbarRadius || "0px");
-      r.setProperty("--topbar-shadow", t.topbarShadow || "none");
-      r.setProperty("--btn-radius", t.btnRadius || "8px");
-      r.setProperty("--card-shadow", t.cardShadow || "none");
-      r.setProperty("--primary", t.primary);
-      r.setProperty("--accent", t.accent);
-      r.setProperty("--text", t.text);
-      r.setProperty("--muted", t.muted);
-      r.setProperty("--border", t.border);
-
-      const isLightTopbar = ["#FFFFFF", "#F4F7FB", "#F8FAFC"].includes(String(t.topbarBg || "").toUpperCase());
-      document.querySelectorAll(".topbar .nav-btn").forEach(btn => {
-        btn.style.color = btn.classList.contains("active") ? "#fff" : (isLightTopbar ? t.text : "#F8FAFC");
-      });
-      const brandTitle = document.querySelector(".brand-title");
-      if (brandTitle) brandTitle.style.color = isLightTopbar ? t.text : "#FFFFFF";
-      try { localStorage.setItem("site_theme_key", resolvedKey); } catch (e) {}
-    }
-
-    function openThemeModal() {
-      const cur = getSavedThemeKey();
-      const html = `<div class="theme-list">${Object.entries(THEMES).map(([k, t]) => `
-        <button type="button" class="theme-item ${cur === k ? "active" : ""}" onclick="applyTheme('${k}'); closeModal(); showToast('تم تطبيق ثيم ${escapeHtml(t.label)} ✅');">
-          <span class="theme-item-left">
-            <span class="theme-dot" style="background:${t.midColor};"></span>
-            <span>
-              <span class="theme-item-name">${escapeHtml(t.label)}</span><br/>
-              <span class="theme-item-sub">${escapeHtml(t.badge || "")}</span>
-            </span>
-          </span>
-          <span class="theme-check">${cur === k ? "✓" : ""}</span>
-        </button>`).join("")}</div>`;
-      openModal("اختيار الثيم", html, "إغلاق", () => closeModal());
-    }
-
     function isLeafVeg(name) { return BUNDLE_VEG_KEYWORDS.some(k => String(name || "").indexOf(k) !== -1); }
     function getVegUnitByName(name) { return isLeafVeg(name) ? "ربطة" : "كغ"; }
     function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
     function showToast(msg, isError = false) {
-      const el = document.getElementById("toast"); el.textContent = msg; el.className = "toast" + (isError ? " error" : ""); el.style.display = "block";
-      setTimeout(() => (el.style.display = "none"), 4500);
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast" + (isError ? " error" : "");
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 4200);
     }
     function onRpcError(err) { showToast("تعذر الاتصال بالخادم: " + (err && err.message ? err.message : err), true); }
 
@@ -608,6 +578,67 @@
       document.getElementById("uiModal").classList.remove("open");
     }
 
+    function setCategoryCardStyle(el, active) {
+      if (!el) return;
+      const icon = el.querySelector(".material-symbols-outlined");
+      const label = el.querySelector("span:last-child");
+      if (active) {
+        el.className = el.className.replace(/border border-line/g, "border-2 border-primary");
+        if (!el.className.includes("border-primary")) el.classList.add("border-2", "border-primary");
+        el.classList.remove("border-line");
+        if (icon) { icon.classList.add("text-primary"); icon.classList.remove("text-muted"); }
+        if (label) { label.classList.add("font-bold", "text-ink"); label.classList.remove("font-semibold", "text-muted"); }
+      } else {
+        el.classList.remove("border-2", "border-primary");
+        el.classList.add("border", "border-line");
+        if (icon) { icon.classList.remove("text-primary"); icon.classList.add("text-muted"); }
+        if (label) { label.classList.remove("font-bold", "text-ink"); label.classList.add("font-semibold", "text-muted"); }
+      }
+    }
+
+    /* ===================== Department Dropdown ===================== */
+    function toggleDeptMenu(forceState) {
+      const menu = document.getElementById("deptMenu");
+      const btn = document.getElementById("deptBtn");
+      if (!menu || !btn) return;
+      const isOpen = typeof forceState === "boolean" ? !forceState : !menu.hasAttribute("hidden");
+      if (isOpen) {
+        menu.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      } else {
+        menu.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    function selectDept(name) {
+      const sel = document.getElementById("deptSelect");
+      if (sel) sel.value = name;
+      document.getElementById("deptLabel").textContent = name;
+      renderDeptMenuOptions(STATE.departments, name);
+      toggleDeptMenu(false);
+      applyDepartmentRestrictions(true);
+    }
+
+    function renderDeptMenuOptions(depts, activeDept) {
+      const menu = document.getElementById("deptMenu");
+      if (!menu || !depts) return;
+      menu.innerHTML = depts.map(d => {
+        const isActive = d === activeDept;
+        const safe = escapeHtml(d).replace(/'/g, "\\'");
+        return `
+          <button type="button" onclick="selectDept('${safe}')" class="dept-opt w-full px-3 py-2 text-right text-xs flex items-center justify-between ${isActive ? "font-bold text-primary bg-primary-soft/50" : "font-semibold text-ink hover:bg-surface-warm"}">
+            <span>${escapeHtml(d)}</span>
+            <span class="material-symbols-outlined text-[15px] text-primary ${isActive ? "" : "hidden"}">check</span>
+          </button>`;
+      }).join("");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("deptDropdownWrap");
+      if (wrap && !wrap.contains(e.target)) toggleDeptMenu(false);
+    });
+
     function isWarehouseOnlyDept(dept) {
       const list = (STATE.warehouseOnlyDepartments && STATE.warehouseOnlyDepartments.length) ? STATE.warehouseOnlyDepartments : WAREHOUSE_ONLY_DEPTS;
       return list.indexOf(String(dept || "").trim()) !== -1;
@@ -615,27 +646,41 @@
 
     function applyDepartmentRestrictions(notifyIfCleared = false) {
       const dept = document.getElementById("deptSelect").value;
-      const vegBtn = document.getElementById("btnCatVeg"), ruleHint = document.getElementById("deptRuleHint");
+      document.getElementById("deptLabel").textContent = dept || "";
+      renderDeptMenuOptions(STATE.departments, dept);
+
+      const vegBtn = document.getElementById("btnCatVeg");
+      const ruleHint = document.getElementById("deptRuleHint");
       if (isWarehouseOnlyDept(dept)) {
         if (lockedOrderType === "خضار" || (cart.length > 0 && currentCat === "خضار")) {
-          cart = []; lockedOrderType = null; renderCart();
+          cart = []; lockedOrderType = null; editingNoteIdx = null; renderCart();
           if (notifyIfCleared) showToast("تم مسح سلة الخضار لأن هذا القسم مخصص للمستودع فقط.", true);
         }
         vegBtn.classList.add("hidden"); vegBtn.disabled = true;
         if (currentCat === "خضار") currentCat = "مستودع";
-        ruleHint.textContent = "📦 مخصص للمستودع.";
-      } else { vegBtn.classList.remove("hidden"); vegBtn.disabled = false; ruleHint.textContent = ""; }
-      document.getElementById("btnCatVeg").classList.toggle("active", currentCat === "خضار");
-      document.getElementById("btnCatWh").classList.toggle("active", currentCat === "مستودع");
-      document.getElementById("btnCatExt").classList.toggle("active", currentCat === "خارجية");
-      updateLockUI(); renderGrid();
+        ruleHint.textContent = "مخصص للمستودع فقط";
+        ruleHint.classList.remove("hidden");
+      } else {
+        vegBtn.classList.remove("hidden"); vegBtn.disabled = false;
+        ruleHint.textContent = "";
+        ruleHint.classList.add("hidden");
+      }
+      setCategoryCardStyle(document.getElementById("btnCatVeg"), currentCat === "خضار");
+      setCategoryCardStyle(document.getElementById("btnCatWh"), currentCat === "مستودع");
+      setCategoryCardStyle(document.getElementById("btnCatExt"), currentCat === "خارجية");
+      updateManualBoxVisibility();
+      updateLockUI();
+      renderGrid();
     }
 
     function populateDepartmentSelects(depts) {
       if (!depts || !depts.length) return;
       const posSel = document.getElementById("deptSelect"), cur = posSel.value;
       posSel.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-      if (depts.includes(cur)) posSel.value = cur;
+      posSel.value = depts.includes(cur) ? cur : depts[0];
+      document.getElementById("deptLabel").textContent = posSel.value;
+      renderDeptMenuOptions(depts, posSel.value);
+
       const anSel = document.getElementById("anDeptFilter"), aCur = anSel.value;
       anSel.innerHTML = `<option value="">كل الأقسام</option>` + depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
       if (depts.includes(aCur)) anSel.value = aCur;
@@ -683,12 +728,17 @@
     }
 
     function switchTab(tab, btn) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.className = b.classList.contains("hidden")
+          ? "nav-btn hidden px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors"
+          : "nav-btn px-2.5 py-1.5 rounded-full bg-surface border border-line text-muted text-[11px] font-semibold transition-colors";
+      });
+      if (btn) {
+        btn.className = "nav-btn px-2.5 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold transition-colors";
+      }
       ["pos", "orders", "pendingItems", "settings", "analytics"].forEach(id => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
       });
-      applyTheme(getSavedThemeKey());
       if (tab === "orders") { updateCopyVegVisibility(); renderCurrentOrdersView(); }
       if (tab === "pendingItems") renderPendingItems();
       if (tab === "settings") renderSettingsTables();
@@ -697,13 +747,14 @@
 
     function setOrdersView(view, shouldRender = true) {
       currentOrdersView = view;
-      document.getElementById("btnViewVeg").classList.toggle("active", view === "veg");
-      document.getElementById("btnViewWh").classList.toggle("active", view === "wh");
-      document.getElementById("btnViewExt").classList.toggle("active", view === "ext");
+      setCategoryCardStyle(document.getElementById("btnViewVeg"), view === "veg");
+      setCategoryCardStyle(document.getElementById("btnViewWh"), view === "wh");
+      setCategoryCardStyle(document.getElementById("btnViewExt"), view === "ext");
       document.getElementById("ordersViewVeg").classList.toggle("hidden", view !== "veg");
       document.getElementById("ordersViewWh").classList.toggle("hidden", view !== "wh");
       document.getElementById("ordersViewExt").classList.toggle("hidden", view !== "ext");
       updateCopyVegVisibility();
+      updateUncheckedButtonUI();
       if (shouldRender) renderCurrentOrdersView();
     }
 
@@ -715,9 +766,9 @@
 
     function setSettingsView(view, shouldRender = true) {
       currentSettingsView = view;
-      document.getElementById("btnSetVeg").classList.toggle("active", view === "veg");
-      document.getElementById("btnSetWh").classList.toggle("active", view === "wh");
-      document.getElementById("btnSetExt").classList.toggle("active", view === "ext");
+      setCategoryCardStyle(document.getElementById("btnSetVeg"), view === "veg");
+      setCategoryCardStyle(document.getElementById("btnSetWh"), view === "wh");
+      setCategoryCardStyle(document.getElementById("btnSetExt"), view === "ext");
       document.getElementById("settingsViewVeg").classList.toggle("hidden", view !== "veg");
       document.getElementById("settingsViewWh").classList.toggle("hidden", view !== "wh");
       document.getElementById("settingsViewExt").classList.toggle("hidden", view !== "ext");
@@ -756,96 +807,142 @@
         .withFailureHandler(onRpcError);
     }
 
+    function updateManualBoxVisibility() {
+      const manualBox = document.getElementById("manualBox");
+      if (!manualBox) return;
+      if (currentCat === "مستودع") manualBox.classList.add("hidden");
+      else manualBox.classList.remove("hidden");
+    }
+
     function setCategory(cat) {
       if (cat === "خضار" && isWarehouseOnlyDept(document.getElementById("deptSelect").value)) return showToast("هذا القسم مخصص للمستودع فقط.", true);
       if (lockedOrderType && lockedOrderType !== cat) return showToast("لا يمكن خلط أنواع الطلب في نفس السلة.", true);
       currentCat = cat;
-      document.getElementById("btnCatVeg").classList.toggle("active", cat === "خضار");
-      document.getElementById("btnCatWh").classList.toggle("active", cat === "مستودع");
-      document.getElementById("btnCatExt").classList.toggle("active", cat === "خارجية");
+      setCategoryCardStyle(document.getElementById("btnCatVeg"), cat === "خضار");
+      setCategoryCardStyle(document.getElementById("btnCatWh"), cat === "مستودع");
+      setCategoryCardStyle(document.getElementById("btnCatExt"), cat === "خارجية");
+      updateManualBoxVisibility();
+      updateLockUI();
       renderGrid();
     }
 
     function updateLockUI() {
       const dept = document.getElementById("deptSelect").value;
       const vegBtn = document.getElementById("btnCatVeg"), whBtn = document.getElementById("btnCatWh"), extBtn = document.getElementById("btnCatExt");
-      const badge = document.getElementById("cartTypeBadge"), hint = document.getElementById("lockHint");
-      const labelMap = { "خضار": "طلبات الخضار", "مستودع": "طلبات المستودع", "خارجية": "الطلبات الخارجية" };
+      const hint = document.getElementById("lockHint");
+      const labelMap = { "خضار": "الخضار", "مستودع": "المستودع", "خارجية": "خارجية" };
       if (!lockedOrderType) {
         if (!isWarehouseOnlyDept(dept)) vegBtn.disabled = false;
-        whBtn.disabled = false; extBtn.disabled = false; hint.textContent = "";
-        badge.textContent = "اختر خضار أو مستودع أو طلبات خارجية";
+        whBtn.disabled = false; extBtn.disabled = false;
+        [vegBtn, whBtn, extBtn].forEach(b => b.classList.remove("opacity-45", "cursor-not-allowed"));
+        hint.textContent = ""; hint.classList.add("hidden");
       } else {
         vegBtn.disabled = isWarehouseOnlyDept(dept) || lockedOrderType !== "خضار";
-        whBtn.disabled = lockedOrderType !== "مستودع"; extBtn.disabled = lockedOrderType !== "خارجية";
-        const lbl = labelMap[lockedOrderType] || lockedOrderType;
-        hint.textContent = "🔒 محصور بـ (" + lbl + ")";
-        badge.textContent = "نوع الطلب الحالي: " + lbl;
+        whBtn.disabled = lockedOrderType !== "مستودع";
+        extBtn.disabled = lockedOrderType !== "خارجية";
+        [vegBtn, whBtn, extBtn].forEach(b => {
+          b.classList.toggle("opacity-45", b.disabled);
+          b.classList.toggle("cursor-not-allowed", b.disabled);
+        });
+        hint.textContent = "محصور بـ: " + (labelMap[lockedOrderType] || lockedOrderType);
+        hint.classList.remove("hidden");
       }
     }
 
     function buildItemButton(item, cat) {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "item-btn";
+      const btn = document.createElement("button");
+      btn.type = "button";
       const entry = cart.find(c => c.name === item.name);
-      const qtyBadge = (entry && entry.qty > 0) ? `<span class="qty-badge">${entry.qty}</span>` : "";
+      const isSelected = Boolean(entry && entry.qty > 0);
+      btn.className = `item-btn relative rounded-xl p-2 min-h-[58px] flex flex-col items-center justify-center gap-0.5 text-center border transition-all active:scale-95 ${isSelected ? "bg-primary-soft/55 border-primary" : "bg-surface border-line"}`;
+      const qtyBadge = isSelected ? `<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sage text-white text-[10px] font-bold flex items-center justify-center tabular-nums">${entry.qty}</span>` : "";
       const unitDisplay = cat === "خضار" ? (item.unit || getVegUnitByName(item.name)) : (item.unit || "");
-      const stockLine = cat === "مستودع" ? `<span class="stock-sub">${Number(item.stock) || 0}</span>` : "";
-      btn.innerHTML = `${qtyBadge}<span class="item-title">${escapeHtml(item.name)}</span><span class="item-meta"><span class="unit-sub">${escapeHtml(unitDisplay)}</span>${stockLine}</span>`;
+      const stockSuffix = cat === "مستودع" ? `${unitDisplay ? " • " : ""}${Number(item.stock) || 0}` : "";
+      btn.innerHTML = `${qtyBadge}<span class="text-[11px] font-bold text-ink leading-tight">${escapeHtml(item.name)}</span><span class="text-[10px] text-muted tabular-nums">${escapeHtml(unitDisplay)}${stockSuffix}</span>`;
       btn.onclick = () => addToCartByName(item.name, cat, unitDisplay);
       return btn;
     }
 
-    function renderManualBox(container, targetType) {
-      const box = document.createElement("div"); box.className = "ext-box";
-      box.innerHTML = `
-        <b>طلبات خارجية (يدوي)</b>
-        <div class="muted">اكتب كل مادة في سطر مستقل و اختر الكمية من السلة</div>
-        <textarea id="manualText_${escapeHtml(targetType)}" placeholder="مثال : رز كبسة"></textarea>
-        <div class="ext-box-actions"><button type="button" class="btn-blue" onclick="convertLinesToCart('${escapeHtml(targetType)}')">+ إضافة إلى السلة</button></div>`;
-      container.appendChild(box);
-    }
-
     function renderGrid() {
-      const container = document.getElementById("itemsGrid"); container.innerHTML = "";
+      const container = document.getElementById("itemsGrid");
+      container.innerHTML = "";
       const dept = document.getElementById("deptSelect").value;
+
       if (currentCat === "خضار") {
         const allVeg = STATE.vegItems || [];
-        const leafVeg = allVeg.filter(v => isLeafVeg(v.name)), mainVeg = allVeg.filter(v => !isLeafVeg(v.name));
-        const secAll = document.createElement("div"); secAll.innerHTML = `<div class="section-label">🥬 جميع الخضار</div>`;
-        const gAll = document.createElement("div"); gAll.className = "items-grid"; mainVeg.forEach(v => gAll.appendChild(buildItemButton(v, "خضار")));
-        secAll.appendChild(gAll); container.appendChild(secAll);
-        container.appendChild(Object.assign(document.createElement("hr"), { className: "group-sep" }));
-        const secLeaf = document.createElement("div"); secLeaf.innerHTML = `<div class="section-label">🌿 الخضار الورقية</div>`;
-        const gLeaf = document.createElement("div"); gLeaf.className = "items-grid"; leafVeg.forEach(v => gLeaf.appendChild(buildItemButton(v, "خضار")));
-        secLeaf.appendChild(gLeaf); container.appendChild(secLeaf);
-        renderManualBox(container, "خضار");
+        const leafVeg = allVeg.filter(v => isLeafVeg(v.name));
+        const mainVeg = allVeg.filter(v => !isLeafVeg(v.name));
+        if (!allVeg.length) {
+          container.innerHTML = `<p class="text-xs text-muted text-center py-4">لا توجد مواد خضار محملة حالياً.</p>`;
+          return;
+        }
+        if (mainVeg.length) {
+          const secAll = document.createElement("section");
+          secAll.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">جميع الخضار</h2>`;
+          const gAll = document.createElement("div");
+          gAll.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
+          mainVeg.forEach(v => gAll.appendChild(buildItemButton(v, "خضار")));
+          secAll.appendChild(gAll);
+          container.appendChild(secAll);
+        }
+        if (leafVeg.length) {
+          const secLeaf = document.createElement("section");
+          secLeaf.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">الخضار الورقية</h2>`;
+          const gLeaf = document.createElement("div");
+          gLeaf.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
+          leafVeg.forEach(v => gLeaf.appendChild(buildItemButton(v, "خضار")));
+          secLeaf.appendChild(gLeaf);
+          container.appendChild(secLeaf);
+        }
       } else if (currentCat === "مستودع") {
+        const list = STATE.whItems || [];
+        if (!list.length) {
+          container.innerHTML = `<p class="text-xs text-muted text-center py-4">لا توجد مواد مستودع محملة حالياً.</p>`;
+          return;
+        }
         const groups = {}, order = [];
-        (STATE.whItems || []).forEach(w => { const g = w.group || "مشترك"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(w); });
-        order.forEach((gName, idx) => {
-          if (idx > 0) container.appendChild(Object.assign(document.createElement("hr"), { className: "group-sep" }));
-          const sec = document.createElement("div"); sec.innerHTML = `<div class="section-label">📦 ${escapeHtml(gName)}</div>`;
-          const grid = document.createElement("div"); grid.className = "items-grid"; groups[gName].forEach(w => grid.appendChild(buildItemButton(w, "مستودع")));
-          sec.appendChild(grid); container.appendChild(sec);
+        list.forEach(w => {
+          const g = w.group || "مشترك";
+          if (!groups[g]) { groups[g] = []; order.push(g); }
+          groups[g].push(w);
+        });
+        order.forEach(gName => {
+          const sec = document.createElement("section");
+          sec.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">${escapeHtml(gName)}</h2>`;
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
+          groups[gName].forEach(w => grid.appendChild(buildItemButton(w, "مستودع")));
+          sec.appendChild(grid);
+          container.appendChild(sec);
         });
       } else {
         const catalog = (STATE.externalCatalog && STATE.externalCatalog[dept]) || [];
         if (catalog.length) {
           const groups = {}, order = [];
-          catalog.forEach(it => { const g = it.group || "مواد غذائية اخرى"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(it); });
-          order.forEach((gName, idx) => {
-            if (idx > 0) container.appendChild(Object.assign(document.createElement("hr"), { className: "group-sep" }));
-            const sec = document.createElement("div"); sec.innerHTML = `<div class="section-label">🌐 ${escapeHtml(gName)}</div>`;
-            const grid = document.createElement("div"); grid.className = "items-grid"; groups[gName].forEach(it => grid.appendChild(buildItemButton(it, "خارجية")));
-            sec.appendChild(grid); container.appendChild(sec);
+          catalog.forEach(it => {
+            const g = it.group || "مواد غذائية اخرى";
+            if (!groups[g]) { groups[g] = []; order.push(g); }
+            groups[g].push(it);
           });
+          order.forEach(gName => {
+            const sec = document.createElement("section");
+            sec.innerHTML = `<h2 class="text-xs font-bold text-muted mb-1.5">${escapeHtml(gName)}</h2>`;
+            const grid = document.createElement("div");
+            grid.className = "grid grid-cols-3 sm:grid-cols-4 gap-1.5";
+            groups[gName].forEach(it => grid.appendChild(buildItemButton(it, "خارجية")));
+            sec.appendChild(grid);
+            container.appendChild(sec);
+          });
+        } else {
+          container.innerHTML = `<p class="text-xs text-muted text-center py-3">لا توجد مواد معرفة لهذا القسم، يمكنك الطلب يدوياً من الأسفل.</p>`;
         }
-        renderManualBox(container, "خارجية");
       }
     }
 
-    function convertLinesToCart(targetType) {
-      const ta = document.getElementById("manualText_" + targetType);
+    function convertLinesToCart() {
+      const targetType = currentCat;
+      if (targetType === "مستودع") return;
+      const ta = document.getElementById("manualText");
       const lines = (ta.value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       if (!lines.length) return showToast("اكتب سطراً واحداً على الأقل.", true);
       if (lockedOrderType && lockedOrderType !== targetType) return showToast("السلة محصورة بـ (" + targetType + ").", true);
@@ -867,7 +964,16 @@
       if (existing) {
         if (cat === "مستودع" && item && existing.qty + 1 > item.stock) return showToast("الحد الأقصى: " + item.stock, true);
         existing.qty += 1;
-      } else cart.push({ name, qty: 1, note: "", unit: unitOverride || (cat === "خضار" ? getVegUnitByName(name) : ""), maxStock: cat === "مستودع" && item ? item.stock : null, isCustom: false });
+      } else {
+        cart.push({
+          name,
+          qty: 1,
+          note: "",
+          unit: unitOverride || (cat === "خضار" ? getVegUnitByName(name) : ""),
+          maxStock: cat === "مستودع" && item ? item.stock : null,
+          isCustom: false
+        });
+      }
       renderCart(); renderGrid();
     }
 
@@ -884,32 +990,61 @@
       cart[idx].qty = (cart[idx].maxStock !== null && qty > cart[idx].maxStock) ? cart[idx].maxStock : qty;
       renderCart(); renderGrid();
     }
-    function removeCartItem(idx) { cart.splice(idx, 1); if (!cart.length) lockedOrderType = null; updateLockUI(); renderCart(); renderGrid(); }
-    function clearCart() { cart = []; lockedOrderType = null; updateLockUI(); renderCart(); renderGrid(); }
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      if (editingNoteIdx === idx) editingNoteIdx = null;
+      if (!cart.length) lockedOrderType = null;
+      updateLockUI(); renderCart(); renderGrid();
+    }
+    function clearCart() {
+      cart = []; lockedOrderType = null; editingNoteIdx = null;
+      updateLockUI(); renderCart(); renderGrid();
+    }
 
-    function editCartNoteModal(idx) {
-      const c = cart[idx]; if (!c) return;
-      openModal("ملاحظة للمادة: " + c.name, `<textarea id="mNoteInput">${escapeHtml(c.note || "")}</textarea>`, "حفظ الملاحظة", () => {
-        c.note = document.getElementById("mNoteInput").value.trim(); closeModal(); renderCart();
-      });
+    function toggleNoteEdit(idx) {
+      editingNoteIdx = editingNoteIdx === idx ? null : idx;
+      renderCart();
+      if (editingNoteIdx !== null) {
+        const inp = document.getElementById("noteInput-" + idx);
+        if (inp) inp.focus();
+      }
+    }
+    function saveCartNote(idx) {
+      const inp = document.getElementById("noteInput-" + idx);
+      if (inp) cart[idx].note = inp.value.trim();
+      editingNoteIdx = null;
+      renderCart();
     }
 
     function renderCart() {
+      document.getElementById("cartHeader").textContent = `سلة الطلب (${cart.length} أصناف)`;
       const el = document.getElementById("cartList");
-      if (!cart.length) return (el.innerHTML = '<p class="muted">اضغط على أي صنف لإضافته إلى السلة.</p>');
+      if (!cart.length) {
+        el.innerHTML = '<p class="text-[11px] text-muted py-2 text-center">اضغط على أي صنف لإضافته إلى السلة</p>';
+        return;
+      }
       el.innerHTML = cart.map((c, idx) => `
-        <div class="cart-item">
-          <div class="cart-row">
-            <span class="cart-name">${escapeHtml(c.name)} ${c.unit ? `<span class="muted">(${escapeHtml(c.unit)})</span>` : ""}</span>
-            <div class="cart-controls">
-              <button type="button" class="step-btn" onclick="stepCartQty(${idx},1)">+</button>
-              <input class="qty-input" type="number" step="0.5" min="0.5" value="${c.qty}" onchange="updateCartQty(${idx},this.value)" />
-              <button type="button" class="step-btn" onclick="stepCartQty(${idx},-1)">-</button>
-              <button type="button" class="note-btn ${c.note ? "has-note" : ""}" onclick="editCartNoteModal(${idx})">✏️ ملاحظة</button>
-              <button type="button" class="del-btn" onclick="removeCartItem(${idx})">✕</button>
+        <div class="bg-ground rounded-xl px-2.5 py-1.5 border border-line space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink truncate">${escapeHtml(c.name)} ${c.unit ? `<span class="text-[10px] font-normal text-muted">(${escapeHtml(c.unit)})</span>` : ""}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleNoteEdit(${idx})" class="px-2 h-6 rounded-lg border text-[10px] font-bold flex items-center gap-0.5 ${c.note ? "bg-primary-soft text-primary border-primary/40" : "bg-surface text-muted border-line"}">
+                <span class="material-symbols-outlined text-[13px]">edit_note</span>
+                <span>ملاحظة</span>
+              </button>
+              <button type="button" onclick="stepCartQty(${idx},1)" class="w-6 h-6 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold flex items-center justify-center">+</button>
+              <input type="number" step="0.5" min="0.5" value="${c.qty}" onchange="updateCartQty(${idx},this.value)" class="w-11 h-6 text-center text-xs font-bold bg-surface border border-line rounded-lg px-1 py-0 tabular-nums focus:border-primary focus:ring-0" />
+              <button type="button" onclick="stepCartQty(${idx},-1)" class="w-6 h-6 rounded-lg bg-surface border border-line text-ink text-xs font-bold flex items-center justify-center">-</button>
+              <button type="button" onclick="removeCartItem(${idx})" aria-label="حذف" class="w-6 h-6 rounded-lg bg-danger-soft text-danger text-xs font-bold flex items-center justify-center">✕</button>
             </div>
           </div>
-          ${c.note ? `<div class="cart-note-line">ملاحظة: ${escapeHtml(c.note)}</div>` : ""}
+          ${c.note && editingNoteIdx !== idx ? `<p class="text-[11px] text-muted border-t border-dashed border-line pt-1">ملاحظة: ${escapeHtml(c.note)}</p>` : ""}
+          ${editingNoteIdx === idx ? `
+            <div class="flex items-center gap-1.5 pt-1 border-t border-dashed border-line">
+              <input id="noteInput-${idx}" type="text" value="${escapeHtml(c.note || "")}" placeholder="اكتب ملاحظة للصنف..." class="flex-1 bg-surface border border-line rounded-lg py-1 px-2 text-[11px] text-ink focus:border-primary focus:ring-0" />
+              <button type="button" onclick="saveCartNote(${idx})" class="px-2.5 py-1 rounded-lg bg-primary text-on-primary text-[10px] font-bold shrink-0">حفظ</button>
+            </div>
+          ` : ""}
         </div>`).join("");
     }
 
@@ -917,13 +1052,13 @@
       if (!cart.length || !lockedOrderType) return showToast("السلة فارغة.", true);
       const dept = document.getElementById("deptSelect").value;
       const typeLabel = lockedOrderType === "خضار" ? "الخضار" : (lockedOrderType === "مستودع" ? "المستودع" : "الطلبات الخارجية");
-      const summaryHtml = `<div class="confirm-list">${cart.map(c => `
-        <div class="confirm-item">
-          <div class="confirm-item-top">
+      const summaryHtml = `<div class="space-y-1.5">${cart.map(c => `
+        <div class="bg-ground border border-line rounded-xl px-3 py-2 text-xs">
+          <div class="flex justify-between items-center gap-2 font-bold">
             <span>${escapeHtml(c.name)}</span>
-            <span>${c.qty} ${escapeHtml(c.unit || "")}</span>
+            <span class="text-primary tabular-nums">${c.qty} ${escapeHtml(c.unit || "")}</span>
           </div>
-          ${c.note ? `<div class="confirm-item-note">ملاحظة: ${escapeHtml(c.note)}</div>` : ""}
+          ${c.note ? `<div class="mt-1 text-[11px] text-muted">ملاحظة: ${escapeHtml(c.note)}</div>` : ""}
         </div>`).join("")}</div>`;
 
       openModal(`تأكيد طلب قسم: ${dept} (${typeLabel})`, summaryHtml, "تأكيد الإرسال", () => {
@@ -950,9 +1085,25 @@
       });
     }
 
-    function toggleUncheckedFilter(viewKey) {
-      if (viewKey === "wh") onlyUncheckedWh = !onlyUncheckedWh;
-      if (viewKey === "ext") onlyUncheckedExt = !onlyUncheckedExt;
+    /* ===================== TAB 2: جميع الطلبات ===================== */
+    function updateUncheckedButtonUI() {
+      const btn = document.getElementById("uncheckedFilterBtn");
+      if (!btn) return;
+      const isWhFilterable = (currentOrdersView === "wh" || currentOrdersView === "ext") && (INITIAL_PAGE === "warehouse" || INITIAL_PAGE === "admin");
+      btn.classList.toggle("hidden", !isWhFilterable);
+      const active = currentOrdersView === "wh" ? onlyUncheckedWh : (currentOrdersView === "ext" ? onlyUncheckedExt : false);
+      btn.textContent = active ? "عرض الكل" : "غير مشطوب";
+      btn.className = isWhFilterable
+        ? (active
+            ? "px-3 py-2 rounded-2xl bg-primary-soft border border-primary text-xs font-bold text-primary shrink-0"
+            : "px-3 py-2 rounded-2xl bg-surface border border-line text-xs font-bold text-muted shrink-0")
+        : "hidden";
+    }
+
+    function toggleCurrentUncheckedFilter() {
+      if (currentOrdersView === "wh") onlyUncheckedWh = !onlyUncheckedWh;
+      if (currentOrdersView === "ext") onlyUncheckedExt = !onlyUncheckedExt;
+      updateUncheckedButtonUI();
       renderCurrentOrdersView();
     }
 
@@ -987,7 +1138,7 @@
     }
 
     function deleteOrderRow(orderId, dept, itemName, isExternal) {
-      openModal("حذف المادة", `هل تريد حذف (${escapeHtml(itemName)}) من طلب قسم ${escapeHtml(dept)}؟`, "حذف", () => {
+      openModal("حذف المادة", `هل تريد حذف (<b>${escapeHtml(itemName)}</b>) من طلب قسم ${escapeHtml(dept)}؟`, "حذف", () => {
         setModalBusy(true, "جاري حذف المادة...");
         gasRpc("deleteOrderItem", [{ actor: INITIAL_PAGE === "warehouse" ? "warehouse" : "admin", orderId, dept, item: itemName, isExternal, selectedDate: SELECTED_DATE || TODAY_STR }])
           .withSuccessHandler(res => {
@@ -999,7 +1150,7 @@
       });
     }
 
-    function buildDeptTableHtml(list, allowCheck, allowEdit, allowDelete, isExternal, viewKey) {
+    function buildOrdersListHtml(list, allowCheck, allowEdit, allowDelete, isExternal, viewKey) {
       let filtered = list || [];
       const isWhFilterable = (viewKey === "wh" || viewKey === "ext") && (INITIAL_PAGE === "warehouse" || INITIAL_PAGE === "admin");
       const filterActive = viewKey === "wh" ? onlyUncheckedWh : (viewKey === "ext" ? onlyUncheckedExt : false);
@@ -1008,106 +1159,120 @@
       }
       if (!filtered.length) {
         return filterActive
-          ? `<div style="margin:8px 0;"><button type="button" class="filter-pill active" onclick="toggleUncheckedFilter('${viewKey}')">عرض الكل</button></div><p class="muted">جميع المواد مشطوبة ✅</p>`
-          : '<p class="muted">لا توجد طلبات مسجلة في هذا التاريخ.</p>';
+          ? `<p class="text-xs text-muted text-center py-8">جميع المواد مشطوبة ✅</p>`
+          : `<p class="text-xs text-muted text-center py-8">لا توجد طلبات مسجلة في هذا التاريخ.</p>`;
       }
 
       const grouped = {};
       filtered.forEach(o => { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); });
-      const checkHeader = allowCheck
-        ? (isWhFilterable
-            ? `<th style="width:92px; text-align:center;"><button type="button" class="filter-pill ${filterActive ? "active" : ""}" onclick="toggleUncheckedFilter('${viewKey}')">${filterActive ? "عرض الكل" : "غير مشطوب"}</button></th>`
-            : `<th style="width:36px;">تم</th>`)
-        : "";
 
       return Object.entries(grouped).map(([dept, rows]) => `
-        <div style="margin-bottom:14px;">
-          <b>📌 ${escapeHtml(dept)}</b>
-          <div class="table-wrap"><table><thead><tr>
-            ${checkHeader}
-            <th>الصنف</th><th>الكمية</th><th>ملاحظات</th><th>الحالة</th><th>تاريخ ووقت الإرسال</th>${(allowEdit || allowDelete) ? `<th>إجراء</th>` : ""}
-          </tr></thead><tbody>
+        <section class="space-y-1.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+              <h2 class="text-xs font-extrabold text-ink">قسم ${escapeHtml(dept)}</h2>
+            </div>
+            <span class="text-[11px] font-medium text-muted tabular-nums">${rows.length} أصناف</span>
+          </div>
+          <div class="rounded-2xl bg-surface border border-line divide-y divide-line overflow-hidden">
             ${rows.map(r => {
               const isDeleted = String(r.status || "").indexOf("حذف") !== -1;
               const checked = !isDeleted && !!r.isChecked;
-              const newBadge = (!isDeleted && !checked && r.isNew) ? `<span class="new-badge">جديد</span>` : "";
-              const statusBase = isDeleted
-                ? `<span class="deleted-badge">${escapeHtml(r.status)}</span>`
-                : (String(r.status || "").indexOf("تعديل") !== -1 ? `<span class="edited-badge">${escapeHtml(r.status)}</span>` : escapeHtml(r.status));
-              const statusHtml = statusBase + newBadge;
+              const isEdited = !isDeleted && String(r.status || "").indexOf("تعديل") !== -1;
               const sOrder = escapeHtml(r.orderId).replace(/'/g,"\\'"), sDept = escapeHtml(r.dept).replace(/'/g,"\\'"), sItem = escapeHtml(r.item).replace(/'/g,"\\'");
-              let actionCell = "";
-              if (allowEdit || allowDelete) {
-                if (isDeleted) actionCell = `<td><span class="deleted-badge">محذوف</span></td>`;
-                else {
-                  const editBtn = allowEdit ? `<button type="button" class="btn-sm" onclick="openEditQtyModal('${sOrder}','${sDept}','${sItem}',${r.qty},${isExternal})">تعديل</button>` : "";
-                  const delBtn = allowDelete ? `<button type="button" class="btn-danger" onclick="deleteOrderRow('${sOrder}','${sDept}','${sItem}',${isExternal})">حذف</button>` : "";
-                  actionCell = `<td><div class="actions-inline">${editBtn}${delBtn}</div></td>`;
-                }
-              }
-              return `<tr class="${checked ? "checked-row" : ""}">
-                ${allowCheck ? `<td style="text-align:center;"><input type="checkbox" class="chk-box" ${checked ? "checked" : ""} ${isDeleted ? "disabled" : ""} onchange="onRowCheckSync(${r.rowIndex},${isExternal},this.checked)" /></td>` : ""}
-                <td>${escapeHtml(r.item)}</td>
-                <td class="nowrap-cell"><b>${r.qty}</b> ${escapeHtml(r.unit || "")}</td>
-                <td>${escapeHtml(r.note || "-")}</td>
-                <td class="nowrap-cell">${statusHtml}</td>
-                <td class="nowrap-cell" dir="ltr">${escapeHtml(r.sentAt || "-")}</td>
-                ${actionCell}
-              </tr>`;
+              return `
+                <div class="px-3 py-2 flex items-center justify-between gap-2 ${checked ? "opacity-60 bg-ground/50" : ""}">
+                  <div class="flex items-center gap-2 min-w-0 flex-1">
+                    ${allowCheck ? `<input type="checkbox" ${checked ? "checked" : ""} ${isDeleted ? "disabled" : ""} onchange="onRowCheckSync(${r.rowIndex},${isExternal},this.checked)" class="w-4 h-4 rounded bg-ground border-line text-primary focus:ring-0 shrink-0" />` : ""}
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[13px] font-bold truncate ${(checked || isDeleted) ? "line-through text-muted" : "text-ink"}">${escapeHtml(r.item)}</span>
+                        ${(!isDeleted && !checked && r.isNew) ? `<span class="px-1.5 py-0.5 rounded-full bg-sage-soft text-sage text-[10px] font-bold shrink-0">جديد</span>` : ""}
+                        ${isEdited ? `<span class="px-1.5 py-0.5 rounded-full bg-primary-soft text-primary text-[10px] font-bold shrink-0">معدّل</span>` : ""}
+                        ${isDeleted ? `<span class="px-1.5 py-0.5 rounded-full bg-danger-soft text-danger text-[10px] font-bold shrink-0">محذوف</span>` : ""}
+                      </div>
+                      ${r.note ? `<p class="text-[11px] text-muted truncate">ملاحظة: ${escapeHtml(r.note)}</p>` : ""}
+                      ${r.sentAt ? `<p class="text-[10px] text-muted tabular-nums" dir="ltr">${escapeHtml(r.sentAt)}</p>` : ""}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-extrabold text-primary tabular-nums whitespace-nowrap">${r.qty} ${escapeHtml(r.unit || "")}</span>
+                    ${(!isDeleted && (allowEdit || allowDelete)) ? `
+                      <div class="flex items-center gap-1">
+                        ${allowEdit ? `<button type="button" aria-label="تعديل" onclick="openEditQtyModal('${sOrder}','${sDept}','${sItem}',${r.qty},${isExternal})" class="w-7 h-7 rounded-lg bg-surface-warm text-ink flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">edit</span></button>` : ""}
+                        ${allowDelete ? `<button type="button" aria-label="حذف" onclick="deleteOrderRow('${sOrder}','${sDept}','${sItem}',${isExternal})" class="w-7 h-7 rounded-lg bg-danger-soft text-danger flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">delete</span></button>` : ""}
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>`;
             }).join("")}
-          </tbody></table></div>
-        </div>`).join("");
+          </div>
+        </section>`).join("");
     }
 
     function renderVegOrders() {
       if (INITIAL_PAGE === "warehouse") return;
-      document.getElementById("ordersViewVeg").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.veg) || [], false, INITIAL_PAGE === "admin", INITIAL_PAGE === "admin", false, "veg");
+      document.getElementById("ordersViewVeg").innerHTML = buildOrdersListHtml((STATE.ordersByDate && STATE.ordersByDate.veg) || [], false, INITIAL_PAGE === "admin", INITIAL_PAGE === "admin", false, "veg");
     }
     function renderAllOrders() {
       const isWh = INITIAL_PAGE === "warehouse", isAdm = INITIAL_PAGE === "admin";
-      document.getElementById("ordersViewWh").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.wh) || [], isWh || isAdm, isWh || isAdm, isWh || isAdm, false, "wh");
+      document.getElementById("ordersViewWh").innerHTML = buildOrdersListHtml((STATE.ordersByDate && STATE.ordersByDate.wh) || [], isWh || isAdm, isWh || isAdm, isWh || isAdm, false, "wh");
     }
     function renderExternalOrders() {
       const isWh = INITIAL_PAGE === "warehouse", isAdm = INITIAL_PAGE === "admin", isExt = INITIAL_PAGE === "external";
-      document.getElementById("ordersViewExt").innerHTML = buildDeptTableHtml((STATE.ordersByDate && STATE.ordersByDate.external) || [], isWh || isAdm || isExt, isWh || isAdm, isWh || isAdm, true, "ext");
+      document.getElementById("ordersViewExt").innerHTML = buildOrdersListHtml((STATE.ordersByDate && STATE.ordersByDate.external) || [], isWh || isAdm || isExt, isWh || isAdm, isWh || isAdm, true, "ext");
     }
 
+    function copyVegByDept() {
+      const data = (STATE.ordersByDate && STATE.ordersByDate.veg) || [];
+      if (!data.length) return showToast("لا توجد طلبات خضار.", true);
+      const grouped = {};
+      data.forEach(o => { if (String(o.status || "").indexOf("حذف") === -1) { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); } });
+      const lines = ["🥬 طلب الخضار - " + (SELECTED_DATE || TODAY_STR)];
+      Object.keys(grouped).forEach(d => {
+        lines.push("", "📌 *" + d + "*");
+        grouped[d].forEach(o => lines.push("• " + o.item + ": " + o.qty + " " + (o.unit || "")));
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("تم النسخ ✅"));
+    }
+
+    /* ===================== TAB 3: اعتماد المواد اليدوية ===================== */
     function renderPendingItems() {
       if (INITIAL_PAGE !== "admin") return;
       const list = STATE.pendingItems || [];
+      const waiting = list.filter(p => p.status !== "معتمد").length;
+      const badge = document.getElementById("pendingBadge");
+      if (badge) badge.textContent = `${waiting} بانتظار الاعتماد`;
       const el = document.getElementById("pendingItemsContainer");
-      if (!list.length) return (el.innerHTML = '<p class="muted">لا توجد مواد يدوية بانتظار الاعتماد.</p>');
+      if (!list.length) return (el.innerHTML = '<p class="text-center text-xs text-muted py-10">لا توجد مواد يدوية بانتظار الاعتماد.</p>');
 
-      const tableHtml = `<div class="pending-table-wrap table-wrap"><table><thead><tr><th>القسم</th><th>النوع</th><th>المادة</th><th>نوع الكمية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
-        ${list.map((p, i) => `<tr>
-          <td>${escapeHtml(p.dept)}</td><td>${escapeHtml(p.type)}</td>
-          <td><input id="pndItem_t_${i}" value="${escapeHtml(p.item)}" style="width:100%;" /></td>
-          <td><input id="pndUnit_t_${i}" value="${escapeHtml(p.unit)}" placeholder="كغ / 100 غ" style="width:110px;" /></td>
-          <td>${p.status === "معتمد" ? `<span class="approved-badge">معتمد</span>` : `<span class="pending-badge">بانتظار الاعتماد</span>`}</td>
-          <td><div class="actions-inline">
-            <button type="button" class="btn-copy" onclick="approvePending('t',${i},${p.rowIndex},'${escapeHtml(p.dept)}','${escapeHtml(p.type)}')">➤ اعتماد</button>
-            <button type="button" class="btn-danger" onclick="deletePending(${p.rowIndex})">حذف</button>
-          </div></td>
-        </tr>`).join("")}
-      </tbody></table></div>`;
-
-      const cardsHtml = `<div class="pending-cards">${list.map((p, i) => `
-        <div class="pending-card">
-          <div style="display:flex; justify-content:space-between;"><b>${escapeHtml(p.dept)} — ${escapeHtml(p.type)}</b>${p.status === "معتمد" ? `<span class="approved-badge">معتمد</span>` : `<span class="pending-badge">بانتظار الاعتماد</span>`}</div>
-          <input id="pndItem_c_${i}" value="${escapeHtml(p.item)}" placeholder="اسم المادة" />
-          <input id="pndUnit_c_${i}" value="${escapeHtml(p.unit)}" placeholder="نوع الكمية (مثال: كغ / 100 غ)" />
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-copy" style="flex:1;" onclick="approvePending('c',${i},${p.rowIndex},'${escapeHtml(p.dept)}','${escapeHtml(p.type)}')">➤ اعتماد</button>
-            <button type="button" class="btn-danger" onclick="deletePending(${p.rowIndex})">حذف</button>
-          </div>
-        </div>`).join("")}</div>`;
-
-      el.innerHTML = tableHtml + cardsHtml;
+      el.innerHTML = list.map((p, i) => {
+        const isApproved = p.status === "معتمد";
+        return `
+          <div class="rounded-3xl bg-surface border ${isApproved ? "border-sage/40" : "border-line"} p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-warm text-[11px] font-bold text-ink">${escapeHtml(p.dept)}</span>
+                <span class="text-[11px] font-medium text-muted">${escapeHtml(p.type)}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? "bg-sage-soft text-sage" : "bg-primary-soft text-primary"}">${escapeHtml(p.status)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="pndItem_${i}" value="${escapeHtml(p.item)}" placeholder="اسم المادة" class="col-span-2 bg-ground border border-line rounded-xl py-2 px-3 text-xs font-bold text-ink focus:border-primary focus:ring-0" />
+              <input id="pndUnit_${i}" value="${escapeHtml(p.unit)}" placeholder="الوحدة" class="bg-ground border border-line rounded-xl py-2 px-3 text-xs font-bold text-ink focus:border-primary focus:ring-0" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="approvePending(${i},${p.rowIndex},'${escapeHtml(p.dept).replace(/'/g,"\\'")}','${escapeHtml(p.type).replace(/'/g,"\\'")}')" class="flex-1 py-2 rounded-xl bg-sage-soft text-sage border border-sage/25 text-xs font-extrabold">اعتماد المادة</button>
+              <button type="button" onclick="deletePending(${p.rowIndex})" class="px-4 py-2 rounded-xl bg-danger-soft text-danger text-xs font-bold">حذف</button>
+            </div>
+          </div>`;
+      }).join("");
     }
 
-    function approvePending(prefix, i, rowIndex, dept, type) {
-      const item = document.getElementById(`pndItem_${prefix}_${i}`).value.trim();
-      const unit = document.getElementById(`pndUnit_${prefix}_${i}`).value.trim();
+    function approvePending(i, rowIndex, dept, type) {
+      const item = document.getElementById(`pndItem_${i}`).value.trim();
+      const unit = document.getElementById(`pndUnit_${i}`).value.trim();
       if (!item) return showToast("أدخل اسم المادة.", true);
       gasRpc("approvePendingItem", [{ rowIndex, dept, type, item, unit, selectedDate: SELECTED_DATE }])
         .withSuccessHandler(res => { showToast(res.message, !res.ok); if (res.ok && res.data) { STATE = res.data; renderPendingItems(); renderGrid(); } })
@@ -1119,23 +1284,13 @@
         .withFailureHandler(onRpcError);
     }
 
-    function copyVegByDept() {
-      const data = (STATE.ordersByDate && STATE.ordersByDate.veg) || [];
-      if (!data.length) return showToast("لا توجد طلبات خضار.", true);
-      const grouped = {}; data.forEach(o => { if (String(o.status || "").indexOf("حذف") === -1) { if (!grouped[o.dept]) grouped[o.dept] = []; grouped[o.dept].push(o); } });
-      const lines = ["🥬 طلب الخضار - " + (SELECTED_DATE || TODAY_STR)];
-      Object.keys(grouped).forEach(d => { lines.push("", "📌 *" + d + "*"); grouped[d].forEach(o => lines.push("• " + o.item + ": " + o.qty + " " + (o.unit || ""))); });
-      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("تم النسخ ✅"));
-    }
-
+    /* ===================== TAB 4: تعديل المواد والإعدادات ===================== */
     function syncWarehouseEmailInput() {
       const box = document.getElementById("warehouseEmailBox");
       const inp = document.getElementById("warehouseNotifyEmailInput");
       if (!box || !inp) return;
       box.classList.toggle("hidden", INITIAL_PAGE !== "admin");
-      if (INITIAL_PAGE === "admin") {
-        inp.value = String(STATE.notifyEmail || "").trim();
-      }
+      if (INITIAL_PAGE === "admin") inp.value = String(STATE.notifyEmail || "").trim();
     }
 
     function saveWarehouseNotifyEmail() {
@@ -1145,10 +1300,7 @@
       gasRpc("saveNotifyEmail", [{ actor: "admin", email }])
         .withSuccessHandler(res => {
           showToast((res && res.message) || "تم الحفظ.", !(res && res.ok));
-          if (res && res.ok) {
-            STATE.notifyEmail = res.notifyEmail || "";
-            syncWarehouseEmailInput();
-          }
+          if (res && res.ok) { STATE.notifyEmail = res.notifyEmail || ""; syncWarehouseEmailInput(); }
         })
         .withFailureHandler(onRpcError);
     }
@@ -1156,19 +1308,60 @@
     function renderSettingsTables() {
       const isAdmin = INITIAL_PAGE === "admin";
       syncWarehouseEmailInput();
+
       if (currentSettingsView === "veg" && isAdmin) {
-        document.getElementById("vegPricesTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>إجراء</th></tr></thead><tbody>${(STATE.vegItems||[]).map((v,i)=>`<tr><td>${escapeHtml(v.name)}</td><td>${escapeHtml(v.unit)}</td><td>${v.price}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('veg',${i})">تعديل</button><button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('veg',${i})">حذف</button></div></td></tr>`).join("")}</tbody></table></div>`;
+        const list = STATE.vegItems || [];
+        document.getElementById("vegPricesTable").innerHTML = list.length
+          ? list.map((v, i) => `
+            <div class="rounded-2xl bg-surface border border-line px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-ink truncate">${escapeHtml(v.name)}</div>
+                <div class="text-[11px] text-muted tabular-nums">${escapeHtml(v.unit)} • السعر: ${v.price}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditItemModal('veg',${i})" class="px-2.5 py-1.5 rounded-xl bg-surface-warm text-ink text-[11px] font-bold">تعديل</button>
+                <button type="button" onclick="confirmDeleteCatalogItem('veg',${i})" class="px-2.5 py-1.5 rounded-xl bg-danger-soft text-danger text-[11px] font-bold">حذف</button>
+              </div>
+            </div>`).join("")
+          : '<p class="text-xs text-muted text-center py-6">لا توجد مواد خضار.</p>';
       }
+
       if (currentSettingsView === "wh") {
-        document.getElementById("whStockTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الكمية</th><th>السعر</th><th>المتبقي</th><th>المجموعة</th><th>إجراء</th></tr></thead><tbody>${(STATE.whItems||[]).map((w,i)=>`<tr><td>${escapeHtml(w.name)}</td><td>${escapeHtml(w.unit)}</td><td>${w.price}</td><td><b>${w.stock}</b></td><td>${escapeHtml(w.group)}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('wh',${i})">تعديل</button>${isAdmin ? `<button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('wh',${i})">حذف</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
+        const list = STATE.whItems || [];
+        document.getElementById("whStockTable").innerHTML = list.length
+          ? list.map((w, i) => `
+            <div class="rounded-2xl bg-surface border border-line px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-ink truncate">${escapeHtml(w.name)}</div>
+                <div class="text-[11px] text-muted tabular-nums">${escapeHtml(w.unit)} • السعر: ${w.price} • المتبقي: <b class="text-ink">${w.stock}</b> • ${escapeHtml(w.group)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditItemModal('wh',${i})" class="px-2.5 py-1.5 rounded-xl bg-surface-warm text-ink text-[11px] font-bold">تعديل</button>
+                ${isAdmin ? `<button type="button" onclick="confirmDeleteCatalogItem('wh',${i})" class="px-2.5 py-1.5 rounded-xl bg-danger-soft text-danger text-[11px] font-bold">حذف</button>` : ""}
+              </div>
+            </div>`).join("")
+          : '<p class="text-xs text-muted text-center py-6">لا توجد مواد مستودع.</p>';
       }
+
       if (currentSettingsView === "ext") {
         const rows = [];
         Object.keys(STATE.externalCatalog || {}).forEach(dept => {
           (STATE.externalCatalog[dept] || []).forEach(it => rows.push({ dept, group: it.group || "مواد غذائية اخرى", name: it.name, unit: it.unit || "", price: it.price || 0 }));
         });
         STATE._extFlat = rows;
-        document.getElementById("extCatalogTable").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>نوع الطلب</th><th>المجموعة</th><th>الوحدة</th><th>السعر</th><th>إجراء</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dept)}</td><td>${escapeHtml(r.group)}</td><td>${escapeHtml(r.unit)}</td><td>${r.price}</td><td><div class="actions-inline"><button type="button" class="btn-sm" onclick="openEditItemModal('ext',${i})">تعديل</button>${isAdmin ? `<button type="button" class="btn-danger" onclick="confirmDeleteCatalogItem('ext',${i})">حذف</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
+        document.getElementById("extCatalogTable").innerHTML = rows.length
+          ? rows.map((r, i) => `
+            <div class="rounded-2xl bg-surface border border-line px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-ink truncate">${escapeHtml(r.name)}</div>
+                <div class="text-[11px] text-muted tabular-nums">${escapeHtml(r.dept)} • ${escapeHtml(r.group)} • ${escapeHtml(r.unit)} • السعر: ${r.price}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditItemModal('ext',${i})" class="px-2.5 py-1.5 rounded-xl bg-surface-warm text-ink text-[11px] font-bold">تعديل</button>
+                ${isAdmin ? `<button type="button" onclick="confirmDeleteCatalogItem('ext',${i})" class="px-2.5 py-1.5 rounded-xl bg-danger-soft text-danger text-[11px] font-bold">حذف</button>` : ""}
+              </div>
+            </div>`).join("")
+          : '<p class="text-xs text-muted text-center py-6">لا توجد مواد طلبات خارجية.</p>';
       }
     }
 
@@ -1313,19 +1506,21 @@
           const price = parseFloat(document.getElementById("mPrice").value) || 0;
           closeModal();
           gasRpc("saveExternalCatalogItem", [{ oldDept: r.dept, oldName: r.name, dept, group, name, unit, price }, SELECTED_DATE])
-            .withSuccessHandler(res => { showToast(res.message, !res.ok); if (res.ok && res.data) { STATE = r.data; renderSettingsTables(); renderGrid(); } })
+            .withSuccessHandler(res => { showToast(res.message, !res.ok); if (res.ok && res.data) { STATE = res.data; renderSettingsTables(); renderGrid(); } })
             .withFailureHandler(onRpcError);
         });
       }
     }
 
+    /* ===================== TAB 5: التحليلات ===================== */
     function setAnalyticsType(type) {
       currentAnalyticsType = type;
-      document.getElementById("btnAnVeg").classList.toggle("active", type === "خضار");
-      document.getElementById("btnAnWh").classList.toggle("active", type === "مستودع");
-      document.getElementById("btnAnExt").classList.toggle("active", type === "خارجية");
+      setCategoryCardStyle(document.getElementById("btnAnVeg"), type === "خضار");
+      setCategoryCardStyle(document.getElementById("btnAnWh"), type === "مستودع");
+      setCategoryCardStyle(document.getElementById("btnAnExt"), type === "خارجية");
       loadAnalytics();
     }
+
     function loadAnalytics() {
       if (INITIAL_PAGE !== "admin") return;
       const fromDate = document.getElementById("anFromDate").value || "";
@@ -1333,51 +1528,59 @@
       const deptFilter = document.getElementById("anDeptFilter").value || "";
       gasRpc("getAnalyticsData", [currentAnalyticsType, fromDate, toDate, deptFilter])
         .withSuccessHandler(res => {
-          const kpiHtml = `<div class="kpi-grid">
-            <div class="kpi">إجمالي الكميات<b>${(res.totalQty || 0).toLocaleString()}</b></div>
-            <div class="kpi">إجمالي التكلفة<b>${(res.totalCost || 0).toLocaleString()}</b></div>
-          </div>`;
+          const kpiHtml = `
+            <section class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-3xl bg-surface border border-line p-3.5">
+                <div class="flex items-center justify-between text-muted">
+                  <span class="text-[11px] font-bold">إجمالي الكميات</span>
+                  <span class="material-symbols-outlined text-[16px] text-sage">scale</span>
+                </div>
+                <div class="text-xl font-extrabold text-ink mt-1 tabular-nums">${(res.totalQty || 0).toLocaleString()}</div>
+              </div>
+              <div class="rounded-3xl bg-surface border border-line p-3.5">
+                <div class="flex items-center justify-between text-muted">
+                  <span class="text-[11px] font-bold">إجمالي التكلفة</span>
+                  <span class="material-symbols-outlined text-[16px] text-primary">payments</span>
+                </div>
+                <div class="text-xl font-extrabold text-primary mt-1 tabular-nums">${(res.totalCost || 0).toLocaleString()}</div>
+              </div>
+            </section>`;
 
           if (!deptFilter && res.byDeptDetailed && res.byDeptDetailed.length) {
             const sectionsHtml = res.byDeptDetailed.map(d => `
-              <div class="dept-analytics-card">
-                <div class="dept-analytics-head">
-                  <span>📌 ${escapeHtml(d.dept)}</span>
-                  <span class="muted">إجمالي القسم: <b>${(d.totalQty || 0).toLocaleString()}</b> | التكلفة: <b>${(d.totalCost || 0).toLocaleString()}</b></span>
+              <section class="rounded-3xl bg-surface border border-line p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-ink">قسم ${escapeHtml(d.dept)}</span>
+                  <span class="text-[11px] text-muted tabular-nums">الكمية: <b class="text-ink">${(d.totalQty || 0).toLocaleString()}</b> • التكلفة: <b class="text-primary">${(d.totalCost || 0).toLocaleString()}</b></span>
                 </div>
-                <div class="table-wrap">
-                  <table>
-                    <thead><tr><th>الصنف</th><th>الكمية</th><th>التكلفة</th></tr></thead>
-                    <tbody>
-                      ${(d.items || []).map(i => `<tr><td>${escapeHtml(i.item)}</td><td>${i.qty}</td><td>${(i.cost || 0).toLocaleString()}</td></tr>`).join("")}
-                      <tr style="background:var(--card); font-weight:800;">
-                        <td>المجموع الفرعي للقسم</td>
-                        <td>${(d.totalQty || 0).toLocaleString()}</td>
-                        <td>${(d.totalCost || 0).toLocaleString()}</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div class="divide-y divide-line border-t border-line">
+                  ${(d.items || []).map(i => `
+                    <div class="py-1.5 flex items-center justify-between text-xs">
+                      <span class="font-bold text-ink">${escapeHtml(i.item)}</span>
+                      <span class="text-muted tabular-nums">${i.qty} • <b class="text-ink">${(i.cost || 0).toLocaleString()}</b></span>
+                    </div>`).join("")}
                 </div>
-              </div>`).join("");
+              </section>`).join("");
             document.getElementById("analyticsBody").innerHTML = kpiHtml + sectionsHtml;
           } else {
+            const rows = res.byItem || [];
             document.getElementById("analyticsBody").innerHTML = kpiHtml + `
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>الصنف</th><th>الكمية</th><th>التكلفة</th></tr></thead>
-                  <tbody>${(res.byItem || []).map(i => `<tr><td>${escapeHtml(i.item)}</td><td>${i.qty}</td><td>${(i.cost || 0).toLocaleString()}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">لا توجد بيانات مطابقة.</td></tr>`}</tbody>
-                </table>
-              </div>`;
+              <section class="rounded-3xl bg-surface border border-line p-3.5">
+                ${rows.length ? `<div class="divide-y divide-line">${rows.map(i => `
+                  <div class="py-2 flex items-center justify-between text-xs">
+                    <span class="font-bold text-ink">${escapeHtml(i.item)}</span>
+                    <span class="text-muted tabular-nums">${i.qty} • <b class="text-primary">${(i.cost || 0).toLocaleString()}</b></span>
+                  </div>`).join("")}</div>` : `<p class="text-xs text-muted text-center py-4">لا توجد بيانات مطابقة.</p>`}
+              </section>`;
           }
         })
         .withFailureHandler(onRpcError);
     }
 
-    document.getElementById("brandVersion").textContent = APP_VERSION.replace(/\s+/g, "");
     document.getElementById("pageVersionFooter").textContent = APP_VERSION;
-    applyTheme(getSavedThemeKey());
     applyPagePermissions();
     refreshData();
   </script>
-</body>
-</html>
+
+
+</body></html>
