@@ -217,7 +217,7 @@
           </button>
           <button id="btnCatExt" type="button" onclick="setCategory(&#39;خارجية&#39;)" class="cat-btn rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
             <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
-            <span class="text-xs font-semibold text-muted">خارجية</span>
+            <span class="text-xs font-semibold text-muted">السوق</span>
           </button>
         </div>
       </div>
@@ -313,7 +313,7 @@
           </button>
           <button id="btnViewExt" type="button" onclick="setOrdersView(&#39;ext&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
             <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
-            <span class="text-xs font-semibold text-muted">الخارجية</span>
+            <span class="text-xs font-semibold text-muted">السوق</span>
           </button>
         </div>
       </div>
@@ -376,7 +376,7 @@
           </button>
           <button id="btnSetExt" type="button" onclick="setSettingsView(&#39;ext&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
             <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
-            <span class="text-xs font-semibold text-muted">الخارجية</span>
+            <span class="text-xs font-semibold text-muted">السوق</span>
           </button>
         </div>
       </div>
@@ -437,7 +437,7 @@
           </button>
           <button id="btnAnExt" type="button" onclick="setAnalyticsType(&#39;خارجية&#39;)" class="rounded-2xl p-2.5 bg-surface border border-line text-center flex flex-col items-center gap-1 transition-all">
             <span class="material-symbols-outlined text-[20px] text-muted">local_shipping</span>
-            <span class="text-xs font-semibold text-muted">الخارجية</span>
+            <span class="text-xs font-semibold text-muted">السوق</span>
           </button>
         </div>
       </div>
@@ -842,7 +842,7 @@
       const dept = document.getElementById("deptSelect").value;
       const vegBtn = document.getElementById("btnCatVeg"), whBtn = document.getElementById("btnCatWh"), extBtn = document.getElementById("btnCatExt");
       const hint = document.getElementById("lockHint");
-      const labelMap = { "خضار": "الخضار", "مستودع": "المستودع", "خارجية": "خارجية" };
+      const labelMap = { "خضار": "الخضار", "مستودع": "المستودع", "خارجية": "السوق" };
       if (!lockedOrderType) {
         if (!isWarehouseOnlyDept(dept)) vegBtn.disabled = false;
         whBtn.disabled = false; extBtn.disabled = false;
@@ -871,7 +871,7 @@
       const qtyBadge = isSelected ? `<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sage text-white text-[10px] font-bold flex items-center justify-center tabular-nums">${entry.qty}</span>` : "";
       const unitDisplay = isVeg ? (item.unit || getVegUnitByName(item.name)) : (item.unit || "");
       const stockSuffix = cat === "مستودع" ? `${unitDisplay ? " • " : ""}${Number(item.stock) || 0}` : "";
-      btn.innerHTML = `${qtyBadge}<span class="${isVeg ? "text-[13px]" : "text-[11px]"} font-bold text-ink leading-tight">${escapeHtml(item.name)}</span><span class="${isVeg ? "text-[12px]" : "text-[10px]"} text-muted tabular-nums">${escapeHtml(unitDisplay)}${stockSuffix}</span>`;
+      btn.innerHTML = `${qtyBadge}<span class="text-[12px] font-bold text-ink leading-tight">${escapeHtml(item.name)}</span><span class="text-[10px] text-muted tabular-nums">${escapeHtml(unitDisplay)}${stockSuffix}</span>`;
       btn.onclick = () => addToCartByName(item.name, cat, unitDisplay);
       return btn;
     }
@@ -1064,7 +1064,7 @@
     function sendCurrentOrder() {
       if (!cart.length || !lockedOrderType) return showToast("السلة فارغة.", true);
       const dept = document.getElementById("deptSelect").value;
-      const typeLabel = lockedOrderType === "خضار" ? "الخضار" : (lockedOrderType === "مستودع" ? "المستودع" : "الطلبات الخارجية");
+      const typeLabel = lockedOrderType === "خضار" ? "الخضار" : (lockedOrderType === "مستودع" ? "المستودع" : "السوق");
       const summaryHtml = `<div class="space-y-1.5">${cart.map(c => `
         <div class="bg-ground border border-line rounded-xl px-3 py-2 text-xs">
           <div class="flex justify-between items-center gap-2 font-bold">
@@ -1398,7 +1398,7 @@
                 ${isAdmin ? `<button type="button" onclick="confirmDeleteCatalogItem('ext',${i})" class="px-2.5 py-1.5 rounded-xl bg-danger-soft text-danger text-[11px] font-bold">حذف</button>` : ""}
               </div>
             </div>`).join("")
-          : '<p class="text-xs text-muted text-center py-6">لا توجد مواد طلبات خارجية.</p>';
+          : '<p class="text-xs text-muted text-center py-6">لا توجد مواد سوق.</p>';
       }
     }
 
@@ -1473,7 +1473,7 @@
             .withFailureHandler(onRpcError);
         });
       } else {
-        openModal("إضافة مادة خارجية جديدة", `
+        openModal("إضافة مادة سوق جديدة", `
           <input id="mName" placeholder="اسم المادة" />
           <select id="mDept">${getAllDeptOptionsHtml("المطبخ")}</select>
           <input id="mGroup" placeholder="المجموعة (مثال: بهارات / بقوليات)" value="مواد غذائية اخرى" />
@@ -1529,7 +1529,7 @@
         });
       } else {
         const r = (STATE._extFlat || [])[idx]; if (!r) return;
-        openModal("تعديل مادة خارجية", `
+        openModal("تعديل مادة سوق", `
           <input id="mName" value="${escapeHtml(r.name)}" placeholder="اسم المادة" />
           <select id="mDept">${getAllDeptOptionsHtml(r.dept)}</select>
           <input id="mGroup" value="${escapeHtml(r.group)}" placeholder="المجموعة" />
