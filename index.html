@@ -273,9 +273,9 @@
               </div>
               <p class="text-[11px] text-muted mt-0.5">(اكتب كل مادة في سطر وعدل الكمية في السلة)</p>
             </div>
-            <div class="flex items-end gap-2">
-              <textarea id="manualText" rows="2" placeholder="اكتب اسم المادة..." class="flex-1 bg-ground border border-line rounded-xl py-2 px-3 text-xs text-ink placeholder:text-muted focus:border-primary focus:ring-0 resize-none"></textarea>
-              <button type="button" onclick="convertLinesToCart()" class="px-3.5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold shrink-0">
+            <div class="flex items-center gap-2">
+              <textarea id="manualText" rows="1" placeholder="اكتب اسم المادة..." class="flex-1 bg-ground border border-line rounded-xl py-2 px-3 text-xs text-ink placeholder:text-muted focus:border-primary focus:ring-0 resize-none leading-normal"></textarea>
+              <button type="button" onclick="convertLinesToCart()" class="px-3.5 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold shrink-0">
                 + إضافة
               </button>
             </div>
@@ -293,7 +293,7 @@
             <button type="button" onclick="clearCart()" class="text-[11px] font-bold text-danger shrink-0">إفراغ</button>
           </div>
 
-          <div id="cartList" class="space-y-1.5 max-h-32 lg:max-h-80 overflow-y-auto mb-3">
+          <div id="cartList" class="space-y-1.5 max-h-[268px] lg:max-h-80 overflow-y-auto mb-3">
             <p class="text-[11px] text-muted py-2 text-center">اضغط على أي صنف لإضافته إلى السلة</p>
           </div>
 
@@ -552,7 +552,7 @@
     </div>
 
     <div id="printSettingsContainer"></div>
-    <footer class="text-center text-[11px] text-muted py-4" id="pageVersionFooter" dir="ltr">V 1.4</footer>
+    <footer class="text-center text-[11px] text-muted py-4" id="pageVersionFooter" dir="ltr">V 1.5</footer>
   </div>
 
   <!-- مودال موحد -->
@@ -568,7 +568,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "V 1.4";
+    const APP_VERSION = "V 1.5";
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx8Bisez0zUR1XAgDZyRFVaG522lPKFvHHux9z5MYeeDZUUh538lMNK_masLR-ivVtK/exec";
 
     const INITIAL_PAGE = (() => {
@@ -991,7 +991,7 @@
       const entry = cart.find(c => c.name === item.name);
       const isSelected = Boolean(entry && entry.qty > 0);
       const isVeg = cat === "خضار";
-      btn.className = `item-btn relative rounded-xl p-2 min-h-[64px] flex flex-col items-center justify-center gap-0.5 text-center border transition-all active:scale-95 ${isSelected ? "bg-primary-soft/55 border-primary" : "bg-surface border-line"}`;
+      btn.className = `item-btn relative rounded-xl p-2 min-h-[58px] flex flex-col items-center justify-center gap-0.5 text-center border transition-all active:scale-95 ${isSelected ? "bg-primary-soft/55 border-primary" : "bg-surface border-line"}`;
       const qtyBadge = isSelected ? `<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sage text-white text-[10px] font-bold flex items-center justify-center tabular-nums">${entry.qty}</span>` : "";
       const unitDisplay = isVeg ? (item.unit || getVegUnitByName(item.name)) : (item.unit || "");
       const stockSuffix = cat === "مستودع" ? `${unitDisplay ? " • " : ""}${Number(item.stock) || 0}` : "";
@@ -1160,18 +1160,30 @@
     }
 
     function toggleNoteEdit(idx) {
-      editingNoteIdx = editingNoteIdx === idx ? null : idx;
-      renderCart();
-      if (editingNoteIdx !== null) {
-        const inp = document.getElementById("noteInput-" + idx);
-        if (inp) inp.focus();
-      }
-    }
-    function saveCartNote(idx) {
-      const inp = document.getElementById("noteInput-" + idx);
-      if (inp) cart[idx].note = inp.value.trim();
-      editingNoteIdx = null;
-      renderCart();
+      const c = cart[idx];
+      if (!c) return;
+      const unitText = c.unit ? ` ${escapeHtml(c.unit)}` : "";
+      const bodyHtml = `
+        <div class="bg-ground border border-line rounded-xl px-3 py-2 mb-3 flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-ink">${escapeHtml(c.name)}</span>
+          <span class="text-xs font-bold text-primary tabular-nums">${c.qty}${unitText}</span>
+        </div>
+        <label for="modalNoteInput" class="block text-[11px] font-bold text-muted mb-1">الملاحظة</label>
+        <textarea id="modalNoteInput" rows="3" placeholder="اكتب ملاحظة للصنف..." class="w-full bg-ground border border-line rounded-xl py-2 px-3 text-xs text-ink placeholder:text-muted focus:border-primary focus:ring-0 resize-none">${escapeHtml(c.note || "")}</textarea>
+      `;
+      openModal("إضافة ملاحظة", bodyHtml, "موافق", () => {
+        const inp = document.getElementById("modalNoteInput");
+        if (cart[idx]) cart[idx].note = inp ? inp.value.trim() : "";
+        closeModal();
+        renderCart();
+      });
+      setTimeout(() => {
+        const inp = document.getElementById("modalNoteInput");
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      }, 50);
     }
 
     let isFullCartVisible = false;
@@ -1229,13 +1241,7 @@
               <button type="button" onclick="removeCartItem(${idx})" aria-label="حذف" class="w-6 h-6 rounded-lg bg-danger-soft text-danger text-xs font-bold flex items-center justify-center">✕</button>
             </div>
           </div>
-          ${c.note && editingNoteIdx !== idx ? `<p class="text-[11px] text-muted border-t border-dashed border-line pt-1">ملاحظة: ${escapeHtml(c.note)}</p>` : ""}
-          ${editingNoteIdx === idx ? `
-            <div class="flex items-center gap-1.5 pt-1 border-t border-dashed border-line">
-              <input id="noteInput-${idx}" type="text" value="${escapeHtml(c.note || "")}" placeholder="اكتب ملاحظة للصنف..." class="flex-1 bg-surface border border-line rounded-lg py-1 px-2 text-[11px] text-ink focus:border-primary focus:ring-0" />
-              <button type="button" onclick="saveCartNote(${idx})" class="px-2.5 py-1 rounded-lg bg-primary text-on-primary text-[10px] font-bold shrink-0">حفظ</button>
-            </div>
-          ` : ""}
+          ${c.note ? `<p class="text-[11px] text-muted border-t border-dashed border-line pt-1">ملاحظة: ${escapeHtml(c.note)}</p>` : ""}
         </div>`).join("");
       updateMiniCartVisibility();
     }
