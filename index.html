@@ -893,20 +893,44 @@
       syncDateAndLoad(new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10));
     }
 
+    const BOOTSTRAP_CACHE_KEY = "talabati_bootstrap_cache_v1";
+
+    function applyBootstrapState_(res) {
+      STATE = res; TODAY_STR = res.today; SELECTED_DATE = res.selectedDate || res.today;
+      const el = document.getElementById("ordersDateInput"); if (el) el.value = SELECTED_DATE;
+      populateDepartmentSelects(res.departments);
+      applyDepartmentRestrictions(false);
+      if (!document.getElementById("tab-orders").classList.contains("hidden")) renderCurrentOrdersView();
+      if (!document.getElementById("tab-pendingItems").classList.contains("hidden")) renderPendingItems();
+      if (!document.getElementById("tab-settings").classList.contains("hidden")) renderSettingsTables();
+    }
+
     function refreshData(showFeedback = false) {
       if (showFeedback) showToast("جاري تحديث البيانات...");
-      populateDepartmentSelects(STATE.departments);
-      applyDepartmentRestrictions(false);
+      let hydratedFromCache = false;
+      if (!SELECTED_DATE) {
+        try {
+          const raw = localStorage.getItem(BOOTSTRAP_CACHE_KEY);
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (cached && cached.ok && cached.vegItems) {
+              applyBootstrapState_(cached);
+              hydratedFromCache = true;
+            }
+          }
+        } catch (e) {}
+      }
+      if (!hydratedFromCache) {
+        populateDepartmentSelects(STATE.departments);
+        applyDepartmentRestrictions(false);
+      }
       gasRpc("getBootstrapData", [SELECTED_DATE || null])
         .withSuccessHandler(res => {
           if (res && res.ok) {
-            STATE = res; TODAY_STR = res.today; SELECTED_DATE = res.selectedDate || res.today;
-            const el = document.getElementById("ordersDateInput"); if (el) el.value = SELECTED_DATE;
-            populateDepartmentSelects(res.departments);
-            applyDepartmentRestrictions(false);
-            if (!document.getElementById("tab-orders").classList.contains("hidden")) renderCurrentOrdersView();
-            if (!document.getElementById("tab-pendingItems").classList.contains("hidden")) renderPendingItems();
-            if (!document.getElementById("tab-settings").classList.contains("hidden")) renderSettingsTables();
+            applyBootstrapState_(res);
+            if (!res.selectedDate || res.selectedDate === res.today) {
+              try { localStorage.setItem(BOOTSTRAP_CACHE_KEY, JSON.stringify(res)); } catch (e) {}
+            }
             if (showFeedback) showToast("تم تحديث البيانات ✅");
           } else showToast((res && res.message) || "تعذر تحميل البيانات.", true);
         })
