@@ -583,7 +583,7 @@
     })();
 
     const WAREHOUSE_ONLY_DEPTS = ["الصالة", "الكاش"];
-    const BUNDLE_VEG_KEYWORDS = ["جرجير", "بقدونس", "نعنع", "بقلة", "كزبرة", "خس"];
+    const BUNDLE_VEG_KEYWORDS = ["جرجير", "بقدونس", "نعنع", "بقلة", "كزبرة", "خس", "اكليل الجبل", "إكليل الجبل"];
 
     let STATE = {
       departments: ["المطبخ", "المشوى", "الفرن", "الملحمة", "الصالة", "الكاش"],
@@ -753,8 +753,13 @@
         }
         vegBtn.classList.add("hidden"); vegBtn.disabled = true;
         if (currentCat === "خضار") currentCat = "مستودع";
-        ruleHint.textContent = "مخصص للمستودع فقط";
-        ruleHint.classList.remove("hidden");
+        if (dept !== "الصالة") {
+          ruleHint.textContent = "مخصص للمستودع فقط";
+          ruleHint.classList.remove("hidden");
+        } else {
+          ruleHint.textContent = "";
+          ruleHint.classList.add("hidden");
+        }
       } else {
         vegBtn.classList.remove("hidden"); vegBtn.disabled = false;
         ruleHint.textContent = "";
